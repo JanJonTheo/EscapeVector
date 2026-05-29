@@ -1,0 +1,26 @@
+{
+  "id": "level_010_event_horizon",
+  "index": 10,
+  "name": "Event Horizon",
+  "board_size": 9,
+  "play_role": "blockade",
+  "difficulty": 5,
+  "mission_goal": "Finish the campaign by sealing the Core's escape vector.",
+  "unlock_condition": { "type": "complete_previous", "level_id": "level_009_last_lane" },
+  "start_positions": [
+    { "id": "core", "side": "escape", "type": "core", "position": [4, 4] },
+    { "id": "escort_a", "side": "escape", "type": "escort", "position": [3, 4] },
+    { "id": "escort_b", "side": "escape", "type": "escort", "position": [4, 3] },
+    { "id": "escort_c", "side": "escape", "type": "escort", "position": [5, 4] },
+    { "id": "escort_d", "side": "escape", "type": "escort", "position": [4, 5] },
+    { "id": "drone_a", "side": "blockade", "type": "drone", "position": [4, 0] },
+    { "id": "drone_b", "side": "blockade", "type": "drone", "position": [0, 4] },
+    { "id": "drone_c", "side": "blockade", "type": "drone", "position": [8, 4] },
+    { "id": "drone_d", "side": "blockade", "type": "drone", "position": [4, 8] },
+    { "id": "drone_e", "side": "blockade", "type": "drone", "position": [2, 2] },
+    { "id": "drone_f", "side": "blockade", "type": "drone", "position": [6, 2] },
+    { "id": "drone_g", "side": "blockade", "type": "drone", "position": [2, 6] },
+    { "id": "drone_h", "side": "blockade", "type": "drone", "position": [6, 6] }
+  ]
+}
+

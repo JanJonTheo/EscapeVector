@@ -1,0 +1,23 @@
+{
+  "id": "level_004_blockade_role",
+  "index": 4,
+  "name": "Containment Shift",
+  "board_size": 9,
+  "play_role": "blockade",
+  "difficulty": 2,
+  "mission_goal": "Command the blockade and immobilize the Core.",
+  "unlock_condition": { "type": "complete_previous", "level_id": "level_003_clamp" },
+  "start_positions": [
+    { "id": "core", "side": "escape", "type": "core", "position": [4, 4] },
+    { "id": "escort_a", "side": "escape", "type": "escort", "position": [2, 4] },
+    { "id": "escort_b", "side": "escape", "type": "escort", "position": [4, 2] },
+    { "id": "escort_c", "side": "escape", "type": "escort", "position": [6, 4] },
+    { "id": "drone_a", "side": "blockade", "type": "drone", "position": [4, 1] },
+    { "id": "drone_b", "side": "blockade", "type": "drone", "position": [1, 4] },
+    { "id": "drone_c", "side": "blockade", "type": "drone", "position": [7, 4] },
+    { "id": "drone_d", "side": "blockade", "type": "drone", "position": [4, 7] },
+    { "id": "drone_e", "side": "blockade", "type": "drone", "position": [3, 0] },
+    { "id": "drone_f", "side": "blockade", "type": "drone", "position": [5, 8] }
+  ]
+}
+

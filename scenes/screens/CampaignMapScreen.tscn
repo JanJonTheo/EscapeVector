@@ -1,0 +1,132 @@
+[gd_scene load_steps=4 format=3]
+
+[ext_resource type="Script" path="res://scripts/ui/CampaignMapScreen.gd" id="1_campaign_script"]
+[ext_resource type="Theme" path="res://assets/ui/escape_vector_theme.tres" id="2_theme"]
+[ext_resource type="Script" path="res://scripts/ui/SciFiBackdrop.gd" id="3_backdrop"]
+
+[node name="CampaignMapScreen" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme = ExtResource("2_theme")
+script = ExtResource("1_campaign_script")
+
+[node name="Backdrop" type="Control" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+script = ExtResource("3_backdrop")
+
+[node name="RootMargin" type="MarginContainer" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/margin_left = 32
+theme_override_constants/margin_top = 32
+theme_override_constants/margin_right = 32
+theme_override_constants/margin_bottom = 32
+
+[node name="Layout" type="VBoxContainer" parent="RootMargin"]
+layout_mode = 2
+theme_override_constants/separation = 20
+
+[node name="Header" type="VBoxContainer" parent="RootMargin/Layout"]
+layout_mode = 2
+theme_override_constants/separation = 6
+
+[node name="TitleLabel" type="Label" parent="RootMargin/Layout/Header"]
+layout_mode = 2
+text = "CAMPAIGN MAP"
+horizontal_alignment = 1
+theme_override_font_sizes/font_size = 44
+
+[node name="SubLabel" type="Label" parent="RootMargin/Layout/Header"]
+layout_mode = 2
+text = "TEN ORBITAL SECTORS"
+horizontal_alignment = 1
+theme_override_colors/font_color = Color(1, 0.74, 0.32, 1)
+
+[node name="ContentRow" type="HBoxContainer" parent="RootMargin/Layout"]
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_constants/separation = 18
+
+[node name="MapPanel" type="PanelContainer" parent="RootMargin/Layout/ContentRow"]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="MapMargin" type="MarginContainer" parent="RootMargin/Layout/ContentRow/MapPanel"]
+layout_mode = 2
+theme_override_constants/margin_left = 20
+theme_override_constants/margin_top = 20
+theme_override_constants/margin_right = 20
+theme_override_constants/margin_bottom = 20
+
+[node name="SectorGrid" type="GridContainer" parent="RootMargin/Layout/ContentRow/MapPanel/MapMargin"]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+columns = 2
+theme_override_constants/h_separation = 14
+theme_override_constants/v_separation = 14
+
+[node name="DetailsPanel" type="PanelContainer" parent="RootMargin/Layout/ContentRow"]
+custom_minimum_size = Vector2(360, 0)
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="DetailsMargin" type="MarginContainer" parent="RootMargin/Layout/ContentRow/DetailsPanel"]
+layout_mode = 2
+theme_override_constants/margin_left = 22
+theme_override_constants/margin_top = 22
+theme_override_constants/margin_right = 22
+theme_override_constants/margin_bottom = 22
+
+[node name="DetailsLayout" type="VBoxContainer" parent="RootMargin/Layout/ContentRow/DetailsPanel/DetailsMargin"]
+layout_mode = 2
+theme_override_constants/separation = 14
+
+[node name="TitleLabel" type="Label" parent="RootMargin/Layout/ContentRow/DetailsPanel/DetailsMargin/DetailsLayout"]
+layout_mode = 2
+text = "Sector"
+autowrap_mode = 3
+theme_override_font_sizes/font_size = 28
+
+[node name="StatusLabel" type="Label" parent="RootMargin/Layout/ContentRow/DetailsPanel/DetailsMargin/DetailsLayout"]
+layout_mode = 2
+text = "Status"
+theme_override_colors/font_color = Color(0.52, 0.95, 1, 1)
+
+[node name="GoalLabel" type="Label" parent="RootMargin/Layout/ContentRow/DetailsPanel/DetailsMargin/DetailsLayout"]
+layout_mode = 2
+text = "Goal"
+autowrap_mode = 3
+
+[node name="RoleLabel" type="Label" parent="RootMargin/Layout/ContentRow/DetailsPanel/DetailsMargin/DetailsLayout"]
+layout_mode = 2
+text = "Role"
+
+[node name="DifficultyLabel" type="Label" parent="RootMargin/Layout/ContentRow/DetailsPanel/DetailsMargin/DetailsLayout"]
+layout_mode = 2
+text = "Difficulty"
+theme_override_colors/font_color = Color(1, 0.74, 0.32, 1)
+
+[node name="FooterRow" type="HBoxContainer" parent="RootMargin/Layout"]
+layout_mode = 2
+alignment = 1
+
+[node name="BackButton" type="Button" parent="RootMargin/Layout/FooterRow"]
+custom_minimum_size = Vector2(220, 60)
+layout_mode = 2
+text = "Back"
+

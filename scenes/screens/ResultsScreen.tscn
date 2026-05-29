@@ -1,0 +1,124 @@
+[gd_scene load_steps=4 format=3]
+
+[ext_resource type="Script" path="res://scripts/ui/ResultsScreen.gd" id="1_results_script"]
+[ext_resource type="Theme" path="res://assets/ui/escape_vector_theme.tres" id="2_theme"]
+[ext_resource type="Script" path="res://scripts/ui/SciFiBackdrop.gd" id="3_backdrop"]
+
+[node name="ResultsScreen" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme = ExtResource("2_theme")
+script = ExtResource("1_results_script")
+
+[node name="Backdrop" type="Control" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+script = ExtResource("3_backdrop")
+
+[node name="RootMargin" type="MarginContainer" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/margin_left = 36
+theme_override_constants/margin_top = 36
+theme_override_constants/margin_right = 36
+theme_override_constants/margin_bottom = 36
+
+[node name="Layout" type="VBoxContainer" parent="RootMargin"]
+layout_mode = 2
+theme_override_constants/separation = 22
+
+[node name="TopSpacer" type="Control" parent="RootMargin/Layout"]
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="ResultPanel" type="PanelContainer" parent="RootMargin/Layout"]
+layout_mode = 2
+
+[node name="PanelMargin" type="MarginContainer" parent="RootMargin/Layout/ResultPanel"]
+layout_mode = 2
+theme_override_constants/margin_left = 28
+theme_override_constants/margin_top = 26
+theme_override_constants/margin_right = 28
+theme_override_constants/margin_bottom = 26
+
+[node name="PanelLayout" type="VBoxContainer" parent="RootMargin/Layout/ResultPanel/PanelMargin"]
+layout_mode = 2
+theme_override_constants/separation = 16
+
+[node name="WinnerLabel" type="Label" parent="RootMargin/Layout/ResultPanel/PanelMargin/PanelLayout"]
+layout_mode = 2
+text = "Result"
+horizontal_alignment = 1
+theme_override_font_sizes/font_size = 48
+
+[node name="StatusLabel" type="Label" parent="RootMargin/Layout/ResultPanel/PanelMargin/PanelLayout"]
+layout_mode = 2
+text = "Mission complete"
+horizontal_alignment = 1
+theme_override_colors/font_color = Color(1, 0.74, 0.32, 1)
+
+[node name="StatsGrid" type="GridContainer" parent="RootMargin/Layout/ResultPanel/PanelMargin/PanelLayout"]
+layout_mode = 2
+columns = 2
+theme_override_constants/h_separation = 28
+theme_override_constants/v_separation = 10
+
+[node name="MovesLabel" type="Label" parent="RootMargin/Layout/ResultPanel/PanelMargin/PanelLayout/StatsGrid"]
+layout_mode = 2
+text = "Moves"
+
+[node name="MovesValue" type="Label" parent="RootMargin/Layout/ResultPanel/PanelMargin/PanelLayout/StatsGrid"]
+layout_mode = 2
+text = "0"
+horizontal_alignment = 2
+
+[node name="CapturesLabel" type="Label" parent="RootMargin/Layout/ResultPanel/PanelMargin/PanelLayout/StatsGrid"]
+layout_mode = 2
+text = "Captured"
+
+[node name="CapturesValue" type="Label" parent="RootMargin/Layout/ResultPanel/PanelMargin/PanelLayout/StatsGrid"]
+layout_mode = 2
+text = "0"
+horizontal_alignment = 2
+
+[node name="RoleLabel" type="Label" parent="RootMargin/Layout/ResultPanel/PanelMargin/PanelLayout/StatsGrid"]
+layout_mode = 2
+text = "Perspective"
+
+[node name="RoleValue" type="Label" parent="RootMargin/Layout/ResultPanel/PanelMargin/PanelLayout/StatsGrid"]
+layout_mode = 2
+text = "Local"
+horizontal_alignment = 2
+
+[node name="BottomSpacer" type="Control" parent="RootMargin/Layout"]
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="ActionRow" type="HBoxContainer" parent="RootMargin/Layout"]
+layout_mode = 2
+alignment = 1
+theme_override_constants/separation = 16
+
+[node name="ReplayButton" type="Button" parent="RootMargin/Layout/ActionRow"]
+custom_minimum_size = Vector2(220, 60)
+layout_mode = 2
+text = "Replay"
+
+[node name="HomeButton" type="Button" parent="RootMargin/Layout/ActionRow"]
+custom_minimum_size = Vector2(220, 60)
+layout_mode = 2
+text = "Home"
+

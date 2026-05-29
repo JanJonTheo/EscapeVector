@@ -1,0 +1,10 @@
+[gd_scene load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/game/BoardView.gd" id="1_board_view_script"]
+
+[node name="BoardView" type="Control"]
+custom_minimum_size = Vector2(720, 720)
+layout_mode = 2
+mouse_filter = 0
+script = ExtResource("1_board_view_script")
+

@@ -1,0 +1,102 @@
+[gd_scene load_steps=4 format=3]
+
+[ext_resource type="Script" path="res://scripts/ui/HomeScreen.gd" id="1_home_script"]
+[ext_resource type="Theme" path="res://assets/ui/escape_vector_theme.tres" id="2_theme"]
+[ext_resource type="Script" path="res://scripts/ui/SciFiBackdrop.gd" id="3_backdrop"]
+
+[node name="HomeScreen" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme = ExtResource("2_theme")
+script = ExtResource("1_home_script")
+
+[node name="Backdrop" type="Control" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+script = ExtResource("3_backdrop")
+
+[node name="RootMargin" type="MarginContainer" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/margin_left = 36
+theme_override_constants/margin_top = 36
+theme_override_constants/margin_right = 36
+theme_override_constants/margin_bottom = 36
+
+[node name="Layout" type="VBoxContainer" parent="RootMargin"]
+layout_mode = 2
+theme_override_constants/separation = 22
+
+[node name="TopBand" type="HBoxContainer" parent="RootMargin/Layout"]
+layout_mode = 2
+
+[node name="ModeLabel" type="Label" parent="RootMargin/Layout/TopBand"]
+layout_mode = 2
+size_flags_horizontal = 3
+text = "VECTOR NET"
+theme_override_colors/font_color = Color(0.52, 0.95, 1, 1)
+
+[node name="VersionLabel" type="Label" parent="RootMargin/Layout/TopBand"]
+layout_mode = 2
+text = "SOL GATE"
+horizontal_alignment = 2
+theme_override_colors/font_color = Color(1, 0.72, 0.28, 1)
+
+[node name="TopSpacer" type="Control" parent="RootMargin/Layout"]
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="Hero" type="VBoxContainer" parent="RootMargin/Layout"]
+layout_mode = 2
+theme_override_constants/separation = 10
+
+[node name="TitleLabel" type="Label" parent="RootMargin/Layout/Hero"]
+layout_mode = 2
+text = "ESCAPE VECTOR"
+horizontal_alignment = 1
+theme_override_font_sizes/font_size = 64
+theme_override_colors/font_color = Color(0.88, 0.98, 1, 1)
+
+[node name="SignalLabel" type="Label" parent="RootMargin/Layout/Hero"]
+layout_mode = 2
+text = "ORBITAL BREACH"
+horizontal_alignment = 1
+theme_override_font_sizes/font_size = 22
+theme_override_colors/font_color = Color(1, 0.74, 0.32, 1)
+
+[node name="BottomSpacer" type="Control" parent="RootMargin/Layout"]
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="MenuRow" type="HBoxContainer" parent="RootMargin/Layout"]
+layout_mode = 2
+alignment = 1
+theme_override_constants/separation = 16
+
+[node name="StartButton" type="Button" parent="RootMargin/Layout/MenuRow"]
+custom_minimum_size = Vector2(280, 64)
+layout_mode = 2
+text = "Start"
+
+[node name="CampaignButton" type="Button" parent="RootMargin/Layout/MenuRow"]
+custom_minimum_size = Vector2(280, 64)
+layout_mode = 2
+text = "Campaign"
+
+[node name="TutorialButton" type="Button" parent="RootMargin/Layout/MenuRow"]
+custom_minimum_size = Vector2(280, 64)
+layout_mode = 2
+text = "Tutorial"

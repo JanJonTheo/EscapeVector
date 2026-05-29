@@ -1,0 +1,23 @@
+{
+  "id": "level_002_corridor",
+  "index": 2,
+  "name": "Open Lane",
+  "board_size": 9,
+  "play_role": "escape",
+  "difficulty": 1,
+  "mission_goal": "Use the open file to move the Core toward a jump gate.",
+  "unlock_condition": { "type": "complete_previous", "level_id": "level_001_default" },
+  "start_positions": [
+    { "id": "core", "side": "escape", "type": "core", "position": [4, 5] },
+    { "id": "escort_a", "side": "escape", "type": "escort", "position": [3, 5] },
+    { "id": "escort_b", "side": "escape", "type": "escort", "position": [5, 5] },
+    { "id": "escort_c", "side": "escape", "type": "escort", "position": [4, 6] },
+    { "id": "escort_d", "side": "escape", "type": "escort", "position": [2, 4] },
+    { "id": "drone_a", "side": "blockade", "type": "drone", "position": [4, 0] },
+    { "id": "drone_b", "side": "blockade", "type": "drone", "position": [8, 4] },
+    { "id": "drone_c", "side": "blockade", "type": "drone", "position": [0, 6] },
+    { "id": "drone_d", "side": "blockade", "type": "drone", "position": [6, 8] },
+    { "id": "drone_e", "side": "blockade", "type": "drone", "position": [7, 2] }
+  ]
+}
+

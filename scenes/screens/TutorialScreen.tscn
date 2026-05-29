@@ -1,0 +1,136 @@
+[gd_scene format=3 uid="uid://dk82jw2cb56kk"]
+
+[ext_resource type="Script" uid="uid://ke08wpo6m8yf" path="res://scripts/ui/TutorialScreen.gd" id="1_tutorial_screen"]
+[ext_resource type="Theme" uid="uid://dclu22p2rl0p1" path="res://assets/ui/escape_vector_theme.tres" id="2_theme"]
+[ext_resource type="Script" uid="uid://drvmug4vs6qg5" path="res://scripts/ui/SciFiBackdrop.gd" id="3_backdrop"]
+[ext_resource type="PackedScene" path="res://scenes/game/BoardView.tscn" id="4_board_view"]
+[ext_resource type="Script" uid="uid://cr6fwg2jh1en" path="res://scripts/ui/TutorialOverlay.gd" id="5_tutorial_overlay"]
+
+[node name="TutorialScreen" type="Control" unique_id=1388463938]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme = ExtResource("2_theme")
+script = ExtResource("1_tutorial_screen")
+
+[node name="Backdrop" type="Control" parent="." unique_id=1611310265]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+script = ExtResource("3_backdrop")
+
+[node name="RootMargin" type="MarginContainer" parent="." unique_id=1921356201]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/margin_left = 28
+theme_override_constants/margin_top = 28
+theme_override_constants/margin_right = 28
+theme_override_constants/margin_bottom = 28
+
+[node name="Layout" type="VBoxContainer" parent="RootMargin" unique_id=1987530702]
+layout_mode = 2
+theme_override_constants/separation = 18
+
+[node name="Header" type="PanelContainer" parent="RootMargin/Layout" unique_id=1185183595]
+custom_minimum_size = Vector2(0, 76)
+layout_mode = 2
+
+[node name="HeaderMargin" type="MarginContainer" parent="RootMargin/Layout/Header" unique_id=1225170286]
+layout_mode = 2
+theme_override_constants/margin_left = 18
+theme_override_constants/margin_top = 12
+theme_override_constants/margin_right = 18
+theme_override_constants/margin_bottom = 12
+
+[node name="HeaderLabel" type="Label" parent="RootMargin/Layout/Header/HeaderMargin" unique_id=2076165724]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.52, 0.95, 1, 1)
+text = "TUTORIAL LINK"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="BoardSlot" type="Control" parent="RootMargin/Layout" unique_id=1282873321]
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="BoardView" parent="RootMargin/Layout/BoardSlot" unique_id=793766876 instance=ExtResource("4_board_view")]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="TutorialOverlay" type="PanelContainer" parent="RootMargin/Layout" unique_id=1739388860]
+custom_minimum_size = Vector2(0, 260)
+layout_mode = 2
+script = ExtResource("5_tutorial_overlay")
+
+[node name="OverlayMargin" type="MarginContainer" parent="RootMargin/Layout/TutorialOverlay" unique_id=964576822]
+layout_mode = 2
+theme_override_constants/margin_left = 22
+theme_override_constants/margin_top = 18
+theme_override_constants/margin_right = 22
+theme_override_constants/margin_bottom = 18
+
+[node name="OverlayLayout" type="VBoxContainer" parent="RootMargin/Layout/TutorialOverlay/OverlayMargin" unique_id=84059325]
+layout_mode = 2
+theme_override_constants/separation = 8
+
+[node name="ProgressLabel" type="Label" parent="RootMargin/Layout/TutorialOverlay/OverlayMargin/OverlayLayout" unique_id=940782194]
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 0.74, 0.32, 1)
+text = "Tutorial 1/5"
+
+[node name="TitleLabel" type="Label" parent="RootMargin/Layout/TutorialOverlay/OverlayMargin/OverlayLayout" unique_id=2107863660]
+layout_mode = 2
+theme_override_font_sizes/font_size = 30
+text = "Goal"
+
+[node name="BodyLabel" type="Label" parent="RootMargin/Layout/TutorialOverlay/OverlayMargin/OverlayLayout" unique_id=1149607382]
+layout_mode = 2
+text = "The AI Core is the warm signal in the center."
+autowrap_mode = 3
+
+[node name="InstructionLabel" type="Label" parent="RootMargin/Layout/TutorialOverlay/OverlayMargin/OverlayLayout" unique_id=536021032]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.52, 0.95, 1, 1)
+text = "Tap the Core."
+autowrap_mode = 3
+
+[node name="RoleRow" type="HBoxContainer" parent="RootMargin/Layout/TutorialOverlay/OverlayMargin/OverlayLayout" unique_id=1883973890]
+visible = false
+layout_mode = 2
+theme_override_constants/separation = 14
+
+[node name="EscapeButton" type="Button" parent="RootMargin/Layout/TutorialOverlay/OverlayMargin/OverlayLayout/RoleRow" unique_id=1232395067]
+custom_minimum_size = Vector2(180, 56)
+layout_mode = 2
+size_flags_horizontal = 3
+text = "Escape"
+
+[node name="BlockadeButton" type="Button" parent="RootMargin/Layout/TutorialOverlay/OverlayMargin/OverlayLayout/RoleRow" unique_id=1109044662]
+custom_minimum_size = Vector2(180, 56)
+layout_mode = 2
+size_flags_horizontal = 3
+text = "Blockade"
+
+[node name="ActionRow" type="HBoxContainer" parent="RootMargin/Layout/TutorialOverlay/OverlayMargin/OverlayLayout" unique_id=1048487526]
+layout_mode = 2
+alignment = 2
+
+[node name="SkipButton" type="Button" parent="RootMargin/Layout/TutorialOverlay/OverlayMargin/OverlayLayout/ActionRow" unique_id=648614215]
+custom_minimum_size = Vector2(150, 54)
+layout_mode = 2
+text = "Skip"

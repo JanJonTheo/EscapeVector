@@ -1,0 +1,127 @@
+{
+  "steps": [
+	{
+	  "id": "goal",
+	  "title": "Ziel",
+	  "body": "Der KI-Kern ist das zentrale Signal im Zentrum. Eskortiere ihn zu einem der Eck-Sprungtore, bevor die Blockade ihn einkesselt.",
+	  "instruction": "Tippe den KI-Kern an.",
+	  "mode": "select_piece",
+	  "allowed": {
+		"piece_id": "core"
+	  },
+	  "success": {
+		"type": "selected_piece",
+		"piece_id": "core"
+	  },
+	  "board": {
+		"board_size": 9,
+		"active_side": "escape",
+		"pieces": [
+		  { "id": "core", "side": "escape", "type": "core", "position": [4, 4] },
+		  { "id": "escort_n", "side": "escape", "type": "escort", "position": [4, 3] },
+		  { "id": "escort_s", "side": "escape", "type": "escort", "position": [4, 5] },
+		  { "id": "drone_w", "side": "blockade", "type": "drone", "position": [1, 4] },
+		  { "id": "drone_e", "side": "blockade", "type": "drone", "position": [7, 4] }
+		]
+	  }
+	},
+	{
+	  "id": "movement",
+	  "title": "Bewegung",
+	  "body": "Figuren ziehen orthogonal durch freie Linien. Sie stoppen vor anderen Einheiten und koennen nicht springen.",
+	  "instruction": "Ziehe die Eskorte auf das markierte Feld.",
+	  "mode": "move",
+	  "allowed": {
+		"piece_id": "escort",
+		"targets": [[4, 1]]
+	  },
+	  "success": {
+		"type": "move_to",
+		"piece_id": "escort",
+		"to": [4, 1]
+	  },
+	  "board": {
+		"board_size": 9,
+		"active_side": "escape",
+		"pieces": [
+		  { "id": "core", "side": "escape", "type": "core", "position": [7, 7] },
+		  { "id": "escort", "side": "escape", "type": "escort", "position": [4, 4] },
+		  { "id": "drone", "side": "blockade", "type": "drone", "position": [4, 0] }
+		]
+	  }
+	},
+	{
+	  "id": "capture",
+	  "title": "Fang",
+	  "body": "Eine Nicht-Core-Einheit (Eskorte oder Drohne) wird entfernt, wenn deine gezogene Einheit und eine zweite eigene Einheit sie von zwei Seiten einklemmen.",
+	  "instruction": "Ziehe die Eskorte, um die Klammer zu schliessen.",
+	  "mode": "move",
+	  "allowed": {
+		"piece_id": "mover",
+		"targets": [[2, 4]]
+	  },
+	  "success": {
+		"type": "capture",
+		"captured_piece_id": "target_drone"
+	  },
+	  "board": {
+		"board_size": 9,
+		"active_side": "escape",
+		"pieces": [
+		  { "id": "core", "side": "escape", "type": "core", "position": [7, 7] },
+		  { "id": "mover", "side": "escape", "type": "escort", "position": [2, 2] },
+		  { "id": "target_drone", "side": "blockade", "type": "drone", "position": [3, 4] },
+		  { "id": "anchor", "side": "escape", "type": "escort", "position": [4, 4] }
+		]
+	  }
+	},
+	{
+	  "id": "escape",
+	  "title": "Flucht",
+	  "body": "Nur der KI-Kern darf ein Eck-Sprungtor betreten. Erreicht er eines, gewinnt die Fluchtseite sofort.",
+	  "instruction": "Ziehe den KI-Kern in das Ecktor.",
+	  "mode": "move",
+	  "allowed": {
+		"piece_id": "core",
+		"targets": [[0, 0]]
+	  },
+	  "success": {
+		"type": "status",
+		"status": "escape_win"
+	  },
+	  "board": {
+		"board_size": 9,
+		"active_side": "escape",
+		"pieces": [
+		  { "id": "core", "side": "escape", "type": "core", "position": [0, 2] },
+		  { "id": "escort", "side": "escape", "type": "escort", "position": [3, 2] },
+		  { "id": "drone", "side": "blockade", "type": "drone", "position": [5, 5] }
+		]
+	  }
+	},
+	{
+	  "id": "role",
+	  "title": "Rollenwahl",
+	  "body": "Escape spielt auf freie Linien und eine schnelle Core-Route. Blockade spielt auf Verdichtung, Klammern und Immobilisierung.",
+	  "instruction": "Waehle eine Seite fuer die lokale Partie.",
+	  "mode": "role_choice",
+	  "allowed": {
+		"roles": ["escape", "blockade"]
+	  },
+	  "success": {
+		"type": "role_selected"
+	  },
+	  "board": {
+		"board_size": 9,
+		"active_side": "escape",
+		"pieces": [
+		  { "id": "core", "side": "escape", "type": "core", "position": [4, 4] },
+		  { "id": "escort_a", "side": "escape", "type": "escort", "position": [4, 2] },
+		  { "id": "escort_b", "side": "escape", "type": "escort", "position": [6, 4] },
+		  { "id": "drone_a", "side": "blockade", "type": "drone", "position": [0, 4] },
+		  { "id": "drone_b", "side": "blockade", "type": "drone", "position": [8, 4] }
+		]
+	  }
+	}
+  ]
+}

@@ -1,0 +1,24 @@
+{
+  "id": "level_005_crossfire",
+  "index": 5,
+  "name": "Crossfire Grid",
+  "board_size": 9,
+  "play_role": "escape",
+  "difficulty": 3,
+  "mission_goal": "Break through crossing blockade lanes.",
+  "unlock_condition": { "type": "complete_previous", "level_id": "level_004_blockade_role" },
+  "start_positions": [
+    { "id": "core", "side": "escape", "type": "core", "position": [3, 5] },
+    { "id": "escort_a", "side": "escape", "type": "escort", "position": [3, 4] },
+    { "id": "escort_b", "side": "escape", "type": "escort", "position": [4, 5] },
+    { "id": "escort_c", "side": "escape", "type": "escort", "position": [2, 5] },
+    { "id": "escort_d", "side": "escape", "type": "escort", "position": [5, 6] },
+    { "id": "drone_a", "side": "blockade", "type": "drone", "position": [0, 3] },
+    { "id": "drone_b", "side": "blockade", "type": "drone", "position": [8, 3] },
+    { "id": "drone_c", "side": "blockade", "type": "drone", "position": [3, 0] },
+    { "id": "drone_d", "side": "blockade", "type": "drone", "position": [3, 8] },
+    { "id": "drone_e", "side": "blockade", "type": "drone", "position": [6, 2] },
+    { "id": "drone_f", "side": "blockade", "type": "drone", "position": [6, 7] }
+  ]
+}
+
