@@ -25,6 +25,15 @@ Escape Vector is a Godot 4.6 mobile/tablet tactical board game inspired by Hnefa
 - `data`: JSON level/tutorial data.
 - `docs/reference_mockups`: visual reference only.
 
+## Escape Vector UI Asset Pack Rules
+
+- Runtime UI assets live under `res://assets/ui/escape_vector/`.
+- Use `scripts/ui/EscapeVectorUiAssets.gd` as the central registry for UI PNGs, icons, board cells, pieces, VFX, and 9-slice StyleBoxTexture creation.
+- Do not runtime-load `contact_sheet_*.png`; they are reference-only.
+- Keep UI text in real Godot `Label` or `Button` controls. Do not bake labels into full-screen PNGs.
+- Prefer reusable components in `scripts/ui/components/` and `scenes/ui/` for panels, buttons, icon buttons, badges, progress bars, and role cards.
+- Board visuals may use asset-pack textures, but rules stay in `scripts/domain`.
+
 ## Validation
 
 Before finishing rule work, run or report why you could not run:
@@ -32,4 +41,3 @@ Before finishing rule work, run or report why you could not run:
 ```powershell
 godot --headless --path . -s tests/run_tests.gd
 ```
-

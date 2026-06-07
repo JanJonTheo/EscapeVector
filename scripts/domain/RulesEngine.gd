@@ -5,6 +5,7 @@ const CaptureResolver = preload("res://scripts/domain/CaptureResolver.gd")
 const EVEnums = preload("res://scripts/domain/EVEnums.gd")
 const GameState = preload("res://scripts/domain/GameState.gd")
 const Move = preload("res://scripts/domain/Move.gd")
+const RepetitionGuard = preload("res://scripts/domain/RepetitionGuard.gd")
 const WinConditionResolver = preload("res://scripts/domain/WinConditionResolver.gd")
 
 const DIRECTIONS: Array[Vector2i] = [
@@ -43,6 +44,7 @@ static func apply_move(state, move):
 	next_state.status = WinConditionResolver.resolve_status(next_state, piece.id)
 	if next_state.status == EVEnums.GameStatus.RUNNING:
 		next_state.active_side = EVEnums.other_side(next_state.active_side)
+		next_state.status = WinConditionResolver.resolve_no_legal_moves_status(next_state)
 
 	return next_state
 
@@ -63,7 +65,9 @@ static func _get_legal_moves(state, piece_id: String, enforce_turn: bool) -> Arr
 				break
 			if state.is_corner(target) and piece.piece_type != EVEnums.PieceType.CORE:
 				break
-			result.append(Move.new(piece.id, piece.position, target))
+			var move := Move.new(piece.id, piece.position, target)
+			if not RepetitionGuard.is_move_forbidden(state, move):
+				result.append(move)
 			target += direction
 
 	return result

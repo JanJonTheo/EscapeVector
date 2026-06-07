@@ -43,6 +43,8 @@ After each move, captures are checked in all four orthogonal directions:
 
 - An opposing non-Core piece is captured when it stands directly next to the moved piece and another own piece stands directly beyond it.
 - This creates an own piece - opposing piece - own piece sandwich.
+- A moved non-Core piece is captured when it ends the move directly between two opposing pieces on the same row or column.
+- The AI Core is not part of normal sandwich captures: it cannot be captured this way, perform this capture, anchor this capture, or count as a hostile sandwich side.
 - Captured pieces are removed after the move.
 - A move may capture multiple pieces.
 
@@ -55,4 +57,13 @@ After each move, captures are checked in all four orthogonal directions:
 
 - Escape wins immediately when the AI Core reaches any corner.
 - Blockade wins immediately when the AI Core is captured.
+- If the next active side has no legal moves after a move, that side loses immediately and the opposing side wins.
 
+## Close Battle Anti-Repeat
+
+- Close Battle is enabled by default.
+- Close Battle starts once `move_history` contains 100 half-moves.
+- During Close Battle, a piece may not exactly repeat or directly reverse either of its last two own moves.
+- Close Battle filtering applies to all sides and to human and AI moves.
+- If Close Battle filtering leaves the active side with no legal moves, the normal no-legal-moves loss rule applies.
+- Draw remains available as a game status, but repeated-move loops are resolved through Close Battle rather than automatic draw.

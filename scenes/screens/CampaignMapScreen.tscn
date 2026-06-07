@@ -1,8 +1,10 @@
-[gd_scene load_steps=4 format=3]
+[gd_scene load_steps=6 format=3]
 
 [ext_resource type="Script" path="res://scripts/ui/CampaignMapScreen.gd" id="1_campaign_script"]
-[ext_resource type="Theme" path="res://assets/ui/escape_vector_theme.tres" id="2_theme"]
+[ext_resource type="Theme" path="res://themes/escape_vector_theme.tres" id="2_theme"]
 [ext_resource type="Script" path="res://scripts/ui/SciFiBackdrop.gd" id="3_backdrop"]
+[ext_resource type="Script" path="res://scripts/ui/components/EvPanel.gd" id="4_ev_panel"]
+[ext_resource type="Script" path="res://scripts/ui/components/EvButton.gd" id="5_ev_button"]
 
 [node name="CampaignMapScreen" type="Control"]
 layout_mode = 3
@@ -64,6 +66,8 @@ theme_override_constants/separation = 18
 [node name="MapPanel" type="PanelContainer" parent="RootMargin/Layout/ContentRow"]
 layout_mode = 2
 size_flags_horizontal = 3
+script = ExtResource("4_ev_panel")
+variant = 3
 
 [node name="MapMargin" type="MarginContainer" parent="RootMargin/Layout/ContentRow/MapPanel"]
 layout_mode = 2
@@ -84,6 +88,8 @@ theme_override_constants/v_separation = 14
 custom_minimum_size = Vector2(360, 0)
 layout_mode = 2
 size_flags_horizontal = 3
+script = ExtResource("4_ev_panel")
+variant = 4
 
 [node name="DetailsMargin" type="MarginContainer" parent="RootMargin/Layout/ContentRow/DetailsPanel"]
 layout_mode = 2
@@ -129,4 +135,5 @@ alignment = 1
 custom_minimum_size = Vector2(220, 60)
 layout_mode = 2
 text = "Back"
-
+script = ExtResource("5_ev_button")
+variant = 1

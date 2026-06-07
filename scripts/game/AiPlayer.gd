@@ -2,6 +2,7 @@ class_name AiPlayer
 extends RefCounted
 
 const EVEnums = preload("res://scripts/domain/EVEnums.gd")
+const RepetitionGuard = preload("res://scripts/domain/RepetitionGuard.gd")
 const RulesEngine = preload("res://scripts/domain/RulesEngine.gd")
 
 const WIN_SCORE := 1000000.0
@@ -33,6 +34,7 @@ func choose_move(state, depth: int = -1):
 	for move in legal_moves:
 		var next_state = RulesEngine.apply_move(state, move)
 		var score := _minimax(next_state, depth_to_use - 1, root_side, -INF, INF)
+		score += _repetition_adjustment(state, move, root_side)
 		if best_move == null or score > best_score:
 			best_score = score
 			best_move = move
@@ -74,7 +76,9 @@ func _minimax(state, depth: int, root_side: int, alpha: float, beta: float) -> f
 		var best_score := -INF
 		for move in legal_moves:
 			var next_state = RulesEngine.apply_move(state, move)
-			best_score = max(best_score, _minimax(next_state, depth - 1, root_side, alpha, beta))
+			var score := _minimax(next_state, depth - 1, root_side, alpha, beta)
+			score += _repetition_adjustment(state, move, root_side)
+			best_score = max(best_score, score)
 			alpha = max(alpha, best_score)
 			if beta <= alpha:
 				break
@@ -83,11 +87,20 @@ func _minimax(state, depth: int, root_side: int, alpha: float, beta: float) -> f
 	var best_reply_score := INF
 	for move in legal_moves:
 		var next_state = RulesEngine.apply_move(state, move)
-		best_reply_score = min(best_reply_score, _minimax(next_state, depth - 1, root_side, alpha, beta))
+		var score := _minimax(next_state, depth - 1, root_side, alpha, beta)
+		score += _repetition_adjustment(state, move, root_side)
+		best_reply_score = min(best_reply_score, score)
 		beta = min(beta, best_reply_score)
 		if beta <= alpha:
 			break
 	return best_reply_score
+
+func _repetition_adjustment(state, move, root_side: int) -> float:
+	if not RepetitionGuard.is_recent_piece_repetition(state, move, 2):
+		return 0.0
+	if state.active_side == root_side:
+		return -5000.0
+	return 5000.0
 
 func _evaluate_state(state, root_side: int) -> float:
 	if state.status == EVEnums.GameStatus.ESCAPE_WIN:

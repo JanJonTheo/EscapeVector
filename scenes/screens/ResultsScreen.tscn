@@ -1,8 +1,11 @@
-[gd_scene load_steps=4 format=3]
+[gd_scene load_steps=7 format=3]
 
 [ext_resource type="Script" path="res://scripts/ui/ResultsScreen.gd" id="1_results_script"]
-[ext_resource type="Theme" path="res://assets/ui/escape_vector_theme.tres" id="2_theme"]
+[ext_resource type="Theme" path="res://themes/escape_vector_theme.tres" id="2_theme"]
 [ext_resource type="Script" path="res://scripts/ui/SciFiBackdrop.gd" id="3_backdrop"]
+[ext_resource type="Script" path="res://scripts/ui/components/EvPanel.gd" id="4_ev_panel"]
+[ext_resource type="Script" path="res://scripts/ui/components/EvButton.gd" id="5_ev_button"]
+[ext_resource type="Script" path="res://scripts/ui/components/EvBadge.gd" id="6_ev_badge"]
 
 [node name="ResultsScreen" type="Control"]
 layout_mode = 3
@@ -46,6 +49,8 @@ size_flags_vertical = 3
 
 [node name="ResultPanel" type="PanelContainer" parent="RootMargin/Layout"]
 layout_mode = 2
+script = ExtResource("4_ev_panel")
+variant = 2
 
 [node name="PanelMargin" type="MarginContainer" parent="RootMargin/Layout/ResultPanel"]
 layout_mode = 2
@@ -69,6 +74,27 @@ layout_mode = 2
 text = "Mission complete"
 horizontal_alignment = 1
 theme_override_colors/font_color = Color(1, 0.74, 0.32, 1)
+
+[node name="ResultBadge" type="PanelContainer" parent="RootMargin/Layout/ResultPanel/PanelMargin/PanelLayout"]
+custom_minimum_size = Vector2(160, 48)
+layout_mode = 2
+size_flags_horizontal = 4
+script = ExtResource("6_ev_badge")
+variant = 2
+badge_text = "RESULT"
+
+[node name="BadgeMargin" type="MarginContainer" parent="RootMargin/Layout/ResultPanel/PanelMargin/PanelLayout/ResultBadge"]
+layout_mode = 2
+theme_override_constants/margin_left = 16
+theme_override_constants/margin_top = 8
+theme_override_constants/margin_right = 16
+theme_override_constants/margin_bottom = 8
+
+[node name="BadgeLabel" type="Label" parent="RootMargin/Layout/ResultPanel/PanelMargin/PanelLayout/ResultBadge/BadgeMargin"]
+layout_mode = 2
+text = "RESULT"
+horizontal_alignment = 1
+vertical_alignment = 1
 
 [node name="StatsGrid" type="GridContainer" parent="RootMargin/Layout/ResultPanel/PanelMargin/PanelLayout"]
 layout_mode = 2
@@ -116,9 +142,11 @@ theme_override_constants/separation = 16
 custom_minimum_size = Vector2(220, 60)
 layout_mode = 2
 text = "Replay"
+script = ExtResource("5_ev_button")
 
 [node name="HomeButton" type="Button" parent="RootMargin/Layout/ActionRow"]
 custom_minimum_size = Vector2(220, 60)
 layout_mode = 2
 text = "Home"
-
+script = ExtResource("5_ev_button")
+variant = 1

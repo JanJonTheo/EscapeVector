@@ -1,0 +1,9 @@
+[gd_scene load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/ui/components/EvProgressBar.gd" id="1_progress_script"]
+
+[node name="EvProgressBar" type="TextureProgressBar"]
+custom_minimum_size = Vector2(180, 24)
+layout_mode = 2
+nine_patch_stretch = true
+script = ExtResource("1_progress_script")

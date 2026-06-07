@@ -2,6 +2,7 @@ class_name GameState
 extends RefCounted
 
 const EVEnums = preload("res://scripts/domain/EVEnums.gd")
+const GameRulesConfig = preload("res://scripts/domain/GameRulesConfig.gd")
 const Move = preload("res://scripts/domain/Move.gd")
 const PieceState = preload("res://scripts/domain/PieceState.gd")
 
@@ -13,6 +14,7 @@ var pieces: Dictionary = {}
 var move_history: Array = []
 var status: int = EVEnums.GameStatus.RUNNING
 var captured_last_move: Array[String] = []
+var rules_config = GameRulesConfig.new()
 
 func _init(p_board_size: int = DEFAULT_BOARD_SIZE) -> void:
 	board_size = p_board_size
@@ -21,6 +23,7 @@ func copy():
 	var cloned = get_script().new(board_size)
 	cloned.active_side = active_side
 	cloned.status = status
+	cloned.rules_config = rules_config.copy()
 	for piece_id: String in pieces.keys():
 		var piece = pieces[piece_id]
 		cloned.pieces[piece_id] = piece.copy()

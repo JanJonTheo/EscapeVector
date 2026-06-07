@@ -2,6 +2,7 @@ class_name TutorialOverlay
 extends PanelContainer
 
 const EVEnums = preload("res://scripts/domain/EVEnums.gd")
+const UiAssets = preload("res://scripts/ui/EscapeVectorUiAssets.gd")
 
 signal role_selected(role: int)
 signal skip_requested
@@ -16,6 +17,7 @@ signal skip_requested
 @onready var skip_button: Button = $OverlayMargin/OverlayLayout/ActionRow/SkipButton
 
 func _ready() -> void:
+	add_theme_stylebox_override("panel", UiAssets.stylebox("panel_tooltip"))
 	escape_button.pressed.connect(func() -> void: role_selected.emit(EVEnums.Side.ESCAPE))
 	blockade_button.pressed.connect(func() -> void: role_selected.emit(EVEnums.Side.BLOCKADE))
 	skip_button.pressed.connect(func() -> void: skip_requested.emit())
@@ -26,4 +28,3 @@ func set_step(step: Dictionary, index: int, total: int) -> void:
 	body_label.text = str(step.get("body", ""))
 	instruction_label.text = str(step.get("instruction", ""))
 	role_row.visible = str(step.get("mode", "")) == "role_choice"
-

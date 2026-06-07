@@ -1,0 +1,8 @@
+[gd_scene load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/ui/components/EvIconButton.gd" id="1_icon_button_script"]
+
+[node name="EvIconButton" type="Button"]
+custom_minimum_size = Vector2(64, 64)
+layout_mode = 2
+script = ExtResource("1_icon_button_script")

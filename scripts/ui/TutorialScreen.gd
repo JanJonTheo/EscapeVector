@@ -5,6 +5,7 @@ signal tutorial_finished(role: int)
 signal tutorial_skipped
 
 const BoardPresenter = preload("res://scripts/game/BoardPresenter.gd")
+const AudioManager = preload("res://scripts/game/AudioManager.gd")
 const EVEnums = preload("res://scripts/domain/EVEnums.gd")
 const GameState = preload("res://scripts/domain/GameState.gd")
 const InputController = preload("res://scripts/game/InputController.gd")
@@ -25,11 +26,18 @@ var legal_moves: Array = []
 var _advancing := false
 
 func _ready() -> void:
+	call_deferred("_start_tutorial_audio")
 	board_view.cell_pressed.connect(_on_board_cell_pressed)
 	overlay.role_selected.connect(_on_role_selected)
-	overlay.skip_requested.connect(func() -> void: tutorial_skipped.emit())
+	overlay.skip_requested.connect(func() -> void:
+		AudioManager.play_back()
+		tutorial_skipped.emit()
+	)
 	_load_steps()
 	_load_step(0)
+
+func _start_tutorial_audio() -> void:
+	AudioManager.play_gameplay_music()
 
 func _load_steps() -> void:
 	var file := FileAccess.open(STEPS_PATH, FileAccess.READ)
@@ -66,6 +74,7 @@ func _on_board_cell_pressed(cell: Vector2i) -> void:
 	var step := _current_step()
 	var mode := str(step.get("mode", ""))
 	if mode == "role_choice":
+		AudioManager.play_invalid()
 		board_view.flash_invalid_cell(cell)
 		return
 
@@ -77,6 +86,7 @@ func _on_board_cell_pressed(cell: Vector2i) -> void:
 		_handle_move_step(cell, step)
 		return
 
+	AudioManager.play_invalid()
 	board_view.flash_invalid_cell(cell)
 
 func _handle_select_piece_step(cell: Vector2i, step: Dictionary) -> void:
@@ -85,9 +95,11 @@ func _handle_select_piece_step(cell: Vector2i, step: Dictionary) -> void:
 	if selectable_piece_id == allowed_piece_id:
 		selected_piece_id = selectable_piece_id
 		legal_moves.clear()
+		AudioManager.play_select()
 		_refresh_view()
 		_complete_current_step()
 		return
+	AudioManager.play_invalid()
 	board_view.flash_invalid_cell(cell)
 
 func _handle_move_step(cell: Vector2i, step: Dictionary) -> void:
@@ -102,27 +114,42 @@ func _handle_move_step(cell: Vector2i, step: Dictionary) -> void:
 		_select_piece(selectable_piece_id, step)
 		return
 
+	AudioManager.play_invalid()
 	board_view.flash_invalid_cell(cell)
 
 func _select_piece(piece_id: String, step: Dictionary) -> void:
 	selected_piece_id = piece_id
 	legal_moves = _filter_allowed_moves(RulesEngine.get_legal_moves(state, piece_id), step)
+	AudioManager.play_select()
 	_refresh_view()
 
 func _apply_selected_move(target: Vector2i, step: Dictionary) -> void:
 	var piece = state.get_piece(selected_piece_id)
 	if piece == null:
+		AudioManager.play_invalid()
 		board_view.flash_invalid_cell(target)
 		return
 
-	state = RulesEngine.apply_move(state, Move.new(selected_piece_id, piece.position, target))
+	var move := Move.new(selected_piece_id, piece.position, target)
+	state = RulesEngine.apply_move(state, move)
+	var captured_cells := _captured_positions_from_state(state)
 	selected_piece_id = ""
 	legal_moves.clear()
 	_refresh_view()
+	AudioManager.play_move(piece.piece_type, piece.side)
+	if not captured_cells.is_empty():
+		AudioManager.play_capture()
+	board_view.set_last_move(move.from, move.to)
+	board_view.play_capture_effects(captured_cells, move.to)
 
 	if _is_success(step):
+		if state.status != EVEnums.GameStatus.RUNNING:
+			if state.status == EVEnums.GameStatus.ESCAPE_WIN:
+				AudioManager.play_escape()
+			AudioManager.play_win()
 		_complete_current_step()
 	else:
+		AudioManager.play_invalid()
 		board_view.flash_invalid_cell(target)
 
 func _on_role_selected(role: int) -> void:
@@ -228,3 +255,11 @@ func _status_from_string(value: String) -> int:
 			return EVEnums.GameStatus.DRAW
 		_:
 			return EVEnums.GameStatus.RUNNING
+
+func _captured_positions_from_state(source_state) -> Array:
+	var captured_cells: Array = []
+	for captured_id: String in source_state.captured_last_move:
+		var captured_piece = source_state.get_piece(captured_id)
+		if captured_piece != null:
+			captured_cells.append(captured_piece.position)
+	return captured_cells

@@ -1,0 +1,95 @@
+[gd_scene load_steps=5 format=3]
+
+[ext_resource type="Script" path="res://scripts/ui/MultiplayerSelectScreen.gd" id="1_multi_script"]
+[ext_resource type="Theme" path="res://themes/escape_vector_theme.tres" id="2_theme"]
+[ext_resource type="Script" path="res://scripts/ui/SciFiBackdrop.gd" id="3_backdrop"]
+[ext_resource type="Script" path="res://scripts/ui/components/EvButton.gd" id="4_ev_button"]
+
+[node name="MultiplayerSelectScreen" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme = ExtResource("2_theme")
+script = ExtResource("1_multi_script")
+
+[node name="Backdrop" type="Control" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+script = ExtResource("3_backdrop")
+
+[node name="RootMargin" type="MarginContainer" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/margin_left = 36
+theme_override_constants/margin_top = 36
+theme_override_constants/margin_right = 36
+theme_override_constants/margin_bottom = 36
+
+[node name="Layout" type="VBoxContainer" parent="RootMargin"]
+layout_mode = 2
+theme_override_constants/separation = 22
+
+[node name="Header" type="VBoxContainer" parent="RootMargin/Layout"]
+layout_mode = 2
+theme_override_constants/separation = 8
+
+[node name="TitleLabel" type="Label" parent="RootMargin/Layout/Header"]
+layout_mode = 2
+text = "MULTIPLAYER"
+horizontal_alignment = 1
+theme_override_font_sizes/font_size = 44
+
+[node name="SubLabel" type="Label" parent="RootMargin/Layout/Header"]
+layout_mode = 2
+text = "PRIVATE DUEL"
+horizontal_alignment = 1
+theme_override_colors/font_color = Color(1, 0.74, 0.32, 1)
+
+[node name="SpacerTop" type="Control" parent="RootMargin/Layout"]
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="ModeList" type="VBoxContainer" parent="RootMargin/Layout"]
+layout_mode = 2
+size_flags_horizontal = 4
+theme_override_constants/separation = 16
+
+[node name="LocalButton" type="Button" parent="RootMargin/Layout/ModeList"]
+custom_minimum_size = Vector2(420, 64)
+layout_mode = 2
+text = "Local Duel"
+script = ExtResource("4_ev_button")
+
+[node name="OnlineButton" type="Button" parent="RootMargin/Layout/ModeList"]
+custom_minimum_size = Vector2(420, 64)
+layout_mode = 2
+text = "Online Match Code"
+script = ExtResource("4_ev_button")
+variant = 1
+
+[node name="SpacerBottom" type="Control" parent="RootMargin/Layout"]
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="FooterRow" type="HBoxContainer" parent="RootMargin/Layout"]
+layout_mode = 2
+alignment = 1
+
+[node name="BackButton" type="Button" parent="RootMargin/Layout/FooterRow"]
+custom_minimum_size = Vector2(220, 60)
+layout_mode = 2
+text = "Back"
+script = ExtResource("4_ev_button")
+variant = 1

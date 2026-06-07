@@ -1,0 +1,7 @@
+[gd_scene load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/game/CaptureEffectView.gd" id="1_capture_effect_script"]
+
+[node name="CaptureEffectView" type="Control"]
+mouse_filter = 2
+script = ExtResource("1_capture_effect_script")

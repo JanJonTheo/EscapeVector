@@ -1,0 +1,3 @@
+Escape Vector Procedural Sci-Fi Audio Pack
+
+Original procedural audio generated for the Escape Vector prototype. No third-party samples, recordings, loops, or music libraries were used. Use, modify, and integrate in the Escape Vector project and derivative prototypes.

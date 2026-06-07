@@ -1,0 +1,1190 @@
+{
+  "project": "Escape Vector",
+  "asset_pack": "Photorealistic Sci-Fi UI PNG Kit",
+  "version": "1.0",
+  "notes": "Rendered PNG UI elements with transparent backgrounds. Use labels/icons in Godot for localization and dynamic state.",
+  "assets": [
+    {
+      "file": "png/panel_hologlass_9slice_1024x512.png",
+      "size": [
+        1024,
+        512
+      ],
+      "category": "panels",
+      "description": "Großes holografisches Glas-/Metall-Panel, 9-Slice geeignet",
+      "nine_slice_margins_px": {
+        "left": 64,
+        "top": 64,
+        "right": 64,
+        "bottom": 64
+      },
+      "godot_usage": "StyleBoxTexture / TextureRect; transparent PNG, rounded sci-fi glass panel"
+    },
+    {
+      "file": "png/panel_hologlass_small_9slice_640x320.png",
+      "size": [
+        640,
+        320
+      ],
+      "category": "panels",
+      "description": "Kleines Info-Panel / Tooltip-Panel, 9-Slice geeignet",
+      "nine_slice_margins_px": {
+        "left": 56,
+        "top": 56,
+        "right": 56,
+        "bottom": 56
+      },
+      "godot_usage": "StyleBoxTexture / TextureRect; transparent PNG, rounded sci-fi glass panel"
+    },
+    {
+      "file": "png/panel_modal_frame_9slice_960x640.png",
+      "size": [
+        960,
+        640
+      ],
+      "category": "panels",
+      "description": "Großer Modal-Dialograhmen mit Innenfläche, 9-Slice geeignet",
+      "nine_slice_margins_px": {
+        "left": 72,
+        "top": 72,
+        "right": 72,
+        "bottom": 72
+      },
+      "godot_usage": "StyleBoxTexture / TextureRect; transparent PNG, rounded sci-fi glass panel"
+    },
+    {
+      "file": "png/panel_mission_card_9slice_720x420.png",
+      "size": [
+        720,
+        420
+      ],
+      "category": "panels",
+      "description": "Mission-Card mit warmer Akzentfarbe, 9-Slice geeignet",
+      "nine_slice_margins_px": {
+        "left": 60,
+        "top": 60,
+        "right": 60,
+        "bottom": 60
+      },
+      "godot_usage": "StyleBoxTexture / TextureRect; transparent PNG, rounded sci-fi glass panel"
+    },
+    {
+      "file": "png/panel_side_dock_9slice_420x960.png",
+      "size": [
+        420,
+        960
+      ],
+      "category": "panels",
+      "description": "Vertikales Tablet-Seitenpanel / Unit-Dock, 9-Slice geeignet",
+      "nine_slice_margins_px": {
+        "left": 64,
+        "top": 64,
+        "right": 64,
+        "bottom": 64
+      },
+      "godot_usage": "StyleBoxTexture / TextureRect; transparent PNG, rounded sci-fi glass panel"
+    },
+    {
+      "file": "png/panel_tooltip_9slice_560x260.png",
+      "size": [
+        560,
+        260
+      ],
+      "category": "panels",
+      "description": "Kompaktes Tooltip-/Tutorial-Panel, 9-Slice geeignet",
+      "nine_slice_margins_px": {
+        "left": 48,
+        "top": 48,
+        "right": 48,
+        "bottom": 48
+      },
+      "godot_usage": "StyleBoxTexture / TextureRect; transparent PNG, rounded sci-fi glass panel"
+    },
+    {
+      "file": "png/panel_warning_9slice_720x280.png",
+      "size": [
+        720,
+        280
+      ],
+      "category": "panels",
+      "description": "Warn-/Blockade-Panel mit orangefarbener Kante, 9-Slice geeignet",
+      "nine_slice_margins_px": {
+        "left": 56,
+        "top": 56,
+        "right": 56,
+        "bottom": 56
+      },
+      "godot_usage": "StyleBoxTexture / TextureRect; transparent PNG, rounded sci-fi glass panel"
+    },
+    {
+      "file": "png/hud_top_bar_9slice_1600x220.png",
+      "size": [
+        1600,
+        220
+      ],
+      "category": "panels",
+      "description": "Breiter oberer HUD-Balken für Tablet/Phone",
+      "nine_slice_margins_px": {
+        "left": 64,
+        "top": 32,
+        "right": 64,
+        "bottom": 32
+      },
+      "godot_usage": "HUD TextureRect/StyleBoxTexture, responsive stretch"
+    },
+    {
+      "file": "png/hud_bottom_action_bar_9slice_1600x260.png",
+      "size": [
+        1600,
+        260
+      ],
+      "category": "panels",
+      "description": "Breiter unterer Aktionsbalken / Kontextleiste",
+      "nine_slice_margins_px": {
+        "left": 64,
+        "top": 32,
+        "right": 64,
+        "bottom": 32
+      },
+      "godot_usage": "HUD TextureRect/StyleBoxTexture, responsive stretch"
+    },
+    {
+      "file": "png/button_primary_idle_9slice_560x128.png",
+      "size": [
+        560,
+        128
+      ],
+      "category": "buttons",
+      "description": "Primärbutton idle, cyan holographic",
+      "nine_slice_margins_px": {
+        "left": 64,
+        "top": 32,
+        "right": 64,
+        "bottom": 32
+      },
+      "godot_usage": "Button background PNG; add label via Godot Label/Button text"
+    },
+    {
+      "file": "png/button_primary_hover_9slice_560x128.png",
+      "size": [
+        560,
+        128
+      ],
+      "category": "buttons",
+      "description": "Primärbutton hover, cyan holographic",
+      "nine_slice_margins_px": {
+        "left": 64,
+        "top": 32,
+        "right": 64,
+        "bottom": 32
+      },
+      "godot_usage": "Button background PNG; add label via Godot Label/Button text"
+    },
+    {
+      "file": "png/button_primary_pressed_9slice_560x128.png",
+      "size": [
+        560,
+        128
+      ],
+      "category": "buttons",
+      "description": "Primärbutton pressed, cyan holographic",
+      "nine_slice_margins_px": {
+        "left": 64,
+        "top": 32,
+        "right": 64,
+        "bottom": 32
+      },
+      "godot_usage": "Button background PNG; add label via Godot Label/Button text"
+    },
+    {
+      "file": "png/button_primary_disabled_9slice_560x128.png",
+      "size": [
+        560,
+        128
+      ],
+      "category": "buttons",
+      "description": "Primärbutton disabled, cyan holographic",
+      "nine_slice_margins_px": {
+        "left": 64,
+        "top": 32,
+        "right": 64,
+        "bottom": 32
+      },
+      "godot_usage": "Button background PNG; add label via Godot Label/Button text"
+    },
+    {
+      "file": "png/button_secondary_idle_9slice_560x128.png",
+      "size": [
+        560,
+        128
+      ],
+      "category": "buttons",
+      "description": "Sekundärbutton idle, amber/mission style",
+      "nine_slice_margins_px": {
+        "left": 64,
+        "top": 32,
+        "right": 64,
+        "bottom": 32
+      },
+      "godot_usage": "Button background PNG; add label via Godot Label/Button text"
+    },
+    {
+      "file": "png/button_secondary_hover_9slice_560x128.png",
+      "size": [
+        560,
+        128
+      ],
+      "category": "buttons",
+      "description": "Sekundärbutton hover, amber/mission style",
+      "nine_slice_margins_px": {
+        "left": 64,
+        "top": 32,
+        "right": 64,
+        "bottom": 32
+      },
+      "godot_usage": "Button background PNG; add label via Godot Label/Button text"
+    },
+    {
+      "file": "png/button_secondary_pressed_9slice_560x128.png",
+      "size": [
+        560,
+        128
+      ],
+      "category": "buttons",
+      "description": "Sekundärbutton pressed, amber/mission style",
+      "nine_slice_margins_px": {
+        "left": 64,
+        "top": 32,
+        "right": 64,
+        "bottom": 32
+      },
+      "godot_usage": "Button background PNG; add label via Godot Label/Button text"
+    },
+    {
+      "file": "png/button_secondary_disabled_9slice_560x128.png",
+      "size": [
+        560,
+        128
+      ],
+      "category": "buttons",
+      "description": "Sekundärbutton disabled, amber/mission style",
+      "nine_slice_margins_px": {
+        "left": 64,
+        "top": 32,
+        "right": 64,
+        "bottom": 32
+      },
+      "godot_usage": "Button background PNG; add label via Godot Label/Button text"
+    },
+    {
+      "file": "png/button_danger_idle_9slice_560x128.png",
+      "size": [
+        560,
+        128
+      ],
+      "category": "buttons",
+      "description": "Gefahr-/Blockadebutton idle",
+      "nine_slice_margins_px": {
+        "left": 64,
+        "top": 32,
+        "right": 64,
+        "bottom": 32
+      },
+      "godot_usage": "Button background PNG; add label via Godot Label/Button text"
+    },
+    {
+      "file": "png/button_danger_hover_9slice_560x128.png",
+      "size": [
+        560,
+        128
+      ],
+      "category": "buttons",
+      "description": "Gefahr-/Blockadebutton hover",
+      "nine_slice_margins_px": {
+        "left": 64,
+        "top": 32,
+        "right": 64,
+        "bottom": 32
+      },
+      "godot_usage": "Button background PNG; add label via Godot Label/Button text"
+    },
+    {
+      "file": "png/button_danger_pressed_9slice_560x128.png",
+      "size": [
+        560,
+        128
+      ],
+      "category": "buttons",
+      "description": "Gefahr-/Blockadebutton pressed",
+      "nine_slice_margins_px": {
+        "left": 64,
+        "top": 32,
+        "right": 64,
+        "bottom": 32
+      },
+      "godot_usage": "Button background PNG; add label via Godot Label/Button text"
+    },
+    {
+      "file": "png/button_icon_idle_9slice_160x160.png",
+      "size": [
+        160,
+        160
+      ],
+      "category": "buttons",
+      "description": "Quadratischer Iconbutton idle",
+      "nine_slice_margins_px": {
+        "left": 48,
+        "top": 48,
+        "right": 48,
+        "bottom": 48
+      },
+      "godot_usage": "IconButton background; place icon texture centered above"
+    },
+    {
+      "file": "png/button_icon_hover_9slice_160x160.png",
+      "size": [
+        160,
+        160
+      ],
+      "category": "buttons",
+      "description": "Quadratischer Iconbutton hover",
+      "nine_slice_margins_px": {
+        "left": 48,
+        "top": 48,
+        "right": 48,
+        "bottom": 48
+      },
+      "godot_usage": "IconButton background; place icon texture centered above"
+    },
+    {
+      "file": "png/button_icon_pressed_9slice_160x160.png",
+      "size": [
+        160,
+        160
+      ],
+      "category": "buttons",
+      "description": "Quadratischer Iconbutton pressed",
+      "nine_slice_margins_px": {
+        "left": 48,
+        "top": 48,
+        "right": 48,
+        "bottom": 48
+      },
+      "godot_usage": "IconButton background; place icon texture centered above"
+    },
+    {
+      "file": "png/button_icon_disabled_9slice_160x160.png",
+      "size": [
+        160,
+        160
+      ],
+      "category": "buttons",
+      "description": "Quadratischer Iconbutton disabled",
+      "nine_slice_margins_px": {
+        "left": 48,
+        "top": 48,
+        "right": 48,
+        "bottom": 48
+      },
+      "godot_usage": "IconButton background; place icon texture centered above"
+    },
+    {
+      "file": "png/bar_progress_empty_9slice_720x64.png",
+      "size": [
+        720,
+        64
+      ],
+      "category": "bars",
+      "description": "Leerer Fortschritts-/Energie-Balken",
+      "nine_slice_margins_px": {
+        "left": 48,
+        "top": 24,
+        "right": 48,
+        "bottom": 24
+      },
+      "godot_usage": "TextureProgressBar under texture / empty bar"
+    },
+    {
+      "file": "png/bar_progress_fill_cyan_9slice_720x48.png",
+      "size": [
+        720,
+        48
+      ],
+      "category": "bars",
+      "description": "Cyanfarbene Energie-Füllung",
+      "nine_slice_margins_px": {
+        "left": 36,
+        "top": 18,
+        "right": 36,
+        "bottom": 18
+      },
+      "godot_usage": "TextureProgressBar progress texture / fill"
+    },
+    {
+      "file": "png/bar_progress_fill_amber_9slice_720x48.png",
+      "size": [
+        720,
+        48
+      ],
+      "category": "bars",
+      "description": "Amberfarbene Missions-Füllung",
+      "nine_slice_margins_px": {
+        "left": 36,
+        "top": 18,
+        "right": 36,
+        "bottom": 18
+      },
+      "godot_usage": "TextureProgressBar progress texture / fill"
+    },
+    {
+      "file": "png/bar_progress_fill_orange_9slice_720x48.png",
+      "size": [
+        720,
+        48
+      ],
+      "category": "bars",
+      "description": "Orangefarbene Warn-Füllung",
+      "nine_slice_margins_px": {
+        "left": 36,
+        "top": 18,
+        "right": 36,
+        "bottom": 18
+      },
+      "godot_usage": "TextureProgressBar progress texture / fill"
+    },
+    {
+      "file": "png/badge_escape_9slice_360x96.png",
+      "size": [
+        360,
+        96
+      ],
+      "category": "badges",
+      "description": "Cyan Badge für Escape-Seite",
+      "nine_slice_margins_px": {
+        "left": 48,
+        "top": 32,
+        "right": 48,
+        "bottom": 32
+      },
+      "godot_usage": "Status badge background; add dynamic text in Godot"
+    },
+    {
+      "file": "png/badge_blockade_9slice_360x96.png",
+      "size": [
+        360,
+        96
+      ],
+      "category": "badges",
+      "description": "Orange Badge für Blockade-Seite",
+      "nine_slice_margins_px": {
+        "left": 48,
+        "top": 32,
+        "right": 48,
+        "bottom": 32
+      },
+      "godot_usage": "Status badge background; add dynamic text in Godot"
+    },
+    {
+      "file": "png/badge_success_9slice_360x96.png",
+      "size": [
+        360,
+        96
+      ],
+      "category": "badges",
+      "description": "Grünes Success-Badge",
+      "nine_slice_margins_px": {
+        "left": 48,
+        "top": 32,
+        "right": 48,
+        "bottom": 32
+      },
+      "godot_usage": "Status badge background; add dynamic text in Godot"
+    },
+    {
+      "file": "png/badge_danger_9slice_360x96.png",
+      "size": [
+        360,
+        96
+      ],
+      "category": "badges",
+      "description": "Rotes Danger-Badge",
+      "nine_slice_margins_px": {
+        "left": 48,
+        "top": 32,
+        "right": 48,
+        "bottom": 32
+      },
+      "godot_usage": "Status badge background; add dynamic text in Godot"
+    },
+    {
+      "file": "png/cell_neutral_160.png",
+      "size": [
+        160,
+        160
+      ],
+      "category": "board_cells",
+      "description": "Normales Brettfeld",
+      "nine_slice_margins_px": null,
+      "godot_usage": "Cell texture/sprite; use one per BoardCell state"
+    },
+    {
+      "file": "png/cell_dark_160.png",
+      "size": [
+        160,
+        160
+      ],
+      "category": "board_cells",
+      "description": "Dunkles Rand-/Inaktivfeld",
+      "nine_slice_margins_px": null,
+      "godot_usage": "Cell texture/sprite; use one per BoardCell state"
+    },
+    {
+      "file": "png/cell_gate_hyperjump_160.png",
+      "size": [
+        160,
+        160
+      ],
+      "category": "board_cells",
+      "description": "Sprungtor-/Eckfeld nur für Core",
+      "nine_slice_margins_px": null,
+      "godot_usage": "Cell texture/sprite; use one per BoardCell state"
+    },
+    {
+      "file": "png/cell_selected_160.png",
+      "size": [
+        160,
+        160
+      ],
+      "category": "board_cells",
+      "description": "Ausgewähltes Feld / aktive Figur",
+      "nine_slice_margins_px": null,
+      "godot_usage": "Cell texture/sprite; use one per BoardCell state"
+    },
+    {
+      "file": "png/cell_legal_move_160.png",
+      "size": [
+        160,
+        160
+      ],
+      "category": "board_cells",
+      "description": "Legal-Move-Hinweisfeld",
+      "nine_slice_margins_px": null,
+      "godot_usage": "Cell texture/sprite; use one per BoardCell state"
+    },
+    {
+      "file": "png/cell_danger_160.png",
+      "size": [
+        160,
+        160
+      ],
+      "category": "board_cells",
+      "description": "Gefahren-/Capture-Hinweisfeld",
+      "nine_slice_margins_px": null,
+      "godot_usage": "Cell texture/sprite; use one per BoardCell state"
+    },
+    {
+      "file": "png/cell_last_move_160.png",
+      "size": [
+        160,
+        160
+      ],
+      "category": "board_cells",
+      "description": "Letzter Zug / Verlaufshighlight",
+      "nine_slice_margins_px": null,
+      "godot_usage": "Cell texture/sprite; use one per BoardCell state"
+    },
+    {
+      "file": "png/board_frame_grid_9x9_1440.png",
+      "size": [
+        1440,
+        1440
+      ],
+      "category": "board_cells",
+      "description": "Transparenter 9×9 Boardframe / Overlay",
+      "nine_slice_margins_px": null,
+      "godot_usage": "TextureRect above/below board cells"
+    },
+    {
+      "file": "png/piece_core_ai_orb_256.png",
+      "size": [
+        256,
+        256
+      ],
+      "category": "pieces",
+      "description": "KI-Kern / Fluchtziel-Figur",
+      "nine_slice_margins_px": null,
+      "godot_usage": "Sprite2D/TextureRect piece texture"
+    },
+    {
+      "file": "png/piece_core_ai_orb_selected_256.png",
+      "size": [
+        256,
+        256
+      ],
+      "category": "pieces",
+      "description": "KI-Kern / Fluchtziel-Figur ausgewählt",
+      "nine_slice_margins_px": null,
+      "godot_usage": "Sprite2D/TextureRect piece texture"
+    },
+    {
+      "file": "png/piece_escape_escort_drone_256.png",
+      "size": [
+        256,
+        256
+      ],
+      "category": "pieces",
+      "description": "Escape-Escort-Drohne",
+      "nine_slice_margins_px": null,
+      "godot_usage": "Sprite2D/TextureRect piece texture"
+    },
+    {
+      "file": "png/piece_escape_escort_drone_selected_256.png",
+      "size": [
+        256,
+        256
+      ],
+      "category": "pieces",
+      "description": "Escape-Escort-Drohne ausgewählt",
+      "nine_slice_margins_px": null,
+      "godot_usage": "Sprite2D/TextureRect piece texture"
+    },
+    {
+      "file": "png/piece_blockade_hunter_drone_256.png",
+      "size": [
+        256,
+        256
+      ],
+      "category": "pieces",
+      "description": "Blockade-Jägerdrohne",
+      "nine_slice_margins_px": null,
+      "godot_usage": "Sprite2D/TextureRect piece texture"
+    },
+    {
+      "file": "png/piece_blockade_hunter_drone_selected_256.png",
+      "size": [
+        256,
+        256
+      ],
+      "category": "pieces",
+      "description": "Blockade-Jägerdrohne ausgewählt",
+      "nine_slice_margins_px": null,
+      "godot_usage": "Sprite2D/TextureRect piece texture"
+    },
+    {
+      "file": "png/piece_shadow_soft_256.png",
+      "size": [
+        256,
+        256
+      ],
+      "category": "pieces",
+      "description": "Weicher Schatten unter Figuren",
+      "nine_slice_margins_px": null,
+      "godot_usage": "Optional separate Sprite shadow under piece"
+    },
+    {
+      "file": "png/icon_play_256.png",
+      "size": [
+        256,
+        256
+      ],
+      "category": "icons",
+      "description": "Play-Icon",
+      "nine_slice_margins_px": null,
+      "godot_usage": "Texture for TextureButton/Icon, transparent PNG"
+    },
+    {
+      "file": "png/icon_tutorial_256.png",
+      "size": [
+        256,
+        256
+      ],
+      "category": "icons",
+      "description": "Tutorial-Icon",
+      "nine_slice_margins_px": null,
+      "godot_usage": "Texture for TextureButton/Icon, transparent PNG"
+    },
+    {
+      "file": "png/icon_settings_256.png",
+      "size": [
+        256,
+        256
+      ],
+      "category": "icons",
+      "description": "Settings-Icon",
+      "nine_slice_margins_px": null,
+      "godot_usage": "Texture for TextureButton/Icon, transparent PNG"
+    },
+    {
+      "file": "png/icon_back_256.png",
+      "size": [
+        256,
+        256
+      ],
+      "category": "icons",
+      "description": "Zurück-Icon",
+      "nine_slice_margins_px": null,
+      "godot_usage": "Texture for TextureButton/Icon, transparent PNG"
+    },
+    {
+      "file": "png/icon_close_256.png",
+      "size": [
+        256,
+        256
+      ],
+      "category": "icons",
+      "description": "Schließen-Icon",
+      "nine_slice_margins_px": null,
+      "godot_usage": "Texture for TextureButton/Icon, transparent PNG"
+    },
+    {
+      "file": "png/icon_audio_on_256.png",
+      "size": [
+        256,
+        256
+      ],
+      "category": "icons",
+      "description": "Audio-On-Icon",
+      "nine_slice_margins_px": null,
+      "godot_usage": "Texture for TextureButton/Icon, transparent PNG"
+    },
+    {
+      "file": "png/icon_role_escape_256.png",
+      "size": [
+        256,
+        256
+      ],
+      "category": "icons",
+      "description": "Rollenicon Escape",
+      "nine_slice_margins_px": null,
+      "godot_usage": "Texture for TextureButton/Icon, transparent PNG"
+    },
+    {
+      "file": "png/icon_role_blockade_256.png",
+      "size": [
+        256,
+        256
+      ],
+      "category": "icons",
+      "description": "Rollenicon Blockade",
+      "nine_slice_margins_px": null,
+      "godot_usage": "Texture for TextureButton/Icon, transparent PNG"
+    },
+    {
+      "file": "png/icon_campaign_256.png",
+      "size": [
+        256,
+        256
+      ],
+      "category": "icons",
+      "description": "Kampagnen-Icon",
+      "nine_slice_margins_px": null,
+      "godot_usage": "Texture for TextureButton/Icon, transparent PNG"
+    },
+    {
+      "file": "png/icon_retry_256.png",
+      "size": [
+        256,
+        256
+      ],
+      "category": "icons",
+      "description": "Retry-Icon",
+      "nine_slice_margins_px": null,
+      "godot_usage": "Texture for TextureButton/Icon, transparent PNG"
+    },
+    {
+      "file": "png/icon_home_256.png",
+      "size": [
+        256,
+        256
+      ],
+      "category": "icons",
+      "description": "Home-Icon",
+      "nine_slice_margins_px": null,
+      "godot_usage": "Texture for TextureButton/Icon, transparent PNG"
+    },
+    {
+      "file": "png/icon_pause_256.png",
+      "size": [
+        256,
+        256
+      ],
+      "category": "icons",
+      "description": "Pause-Icon",
+      "nine_slice_margins_px": null,
+      "godot_usage": "Texture for TextureButton/Icon, transparent PNG"
+    },
+    {
+      "file": "png/icon_confirm_256.png",
+      "size": [
+        256,
+        256
+      ],
+      "category": "icons",
+      "description": "Bestätigen-Icon",
+      "nine_slice_margins_px": null,
+      "godot_usage": "Texture for TextureButton/Icon, transparent PNG"
+    },
+    {
+      "file": "png/icon_cancel_256.png",
+      "size": [
+        256,
+        256
+      ],
+      "category": "icons",
+      "description": "Abbrechen-Icon",
+      "nine_slice_margins_px": null,
+      "godot_usage": "Texture for TextureButton/Icon, transparent PNG"
+    },
+    {
+      "file": "png/icon_ai_core_256.png",
+      "size": [
+        256,
+        256
+      ],
+      "category": "icons",
+      "description": "KI-Core-Icon",
+      "nine_slice_margins_px": null,
+      "godot_usage": "Texture for TextureButton/Icon, transparent PNG"
+    },
+    {
+      "file": "png/vfx_selection_ring_cyan_320.png",
+      "size": [
+        320,
+        320
+      ],
+      "category": "vfx",
+      "description": "Cyan Auswahlring",
+      "nine_slice_margins_px": null,
+      "godot_usage": "Animated/rotating Sprite2D or TextureRect overlay"
+    },
+    {
+      "file": "png/vfx_selection_ring_orange_320.png",
+      "size": [
+        320,
+        320
+      ],
+      "category": "vfx",
+      "description": "Orange Auswahlring",
+      "nine_slice_margins_px": null,
+      "godot_usage": "Animated/rotating Sprite2D or TextureRect overlay"
+    },
+    {
+      "file": "png/vfx_target_reticle_green_320.png",
+      "size": [
+        320,
+        320
+      ],
+      "category": "vfx",
+      "description": "Ziel-/Legal-Move-Reticle",
+      "nine_slice_margins_px": null,
+      "godot_usage": "Animated/rotating Sprite2D or TextureRect overlay"
+    },
+    {
+      "file": "png/vfx_capture_burst_emp_512.png",
+      "size": [
+        512,
+        512
+      ],
+      "category": "vfx",
+      "description": "EMP-Capture-Burst Sprite",
+      "nine_slice_margins_px": null,
+      "godot_usage": "One-shot Sprite2D/VFX during capture"
+    },
+    {
+      "file": "png/vfx_emp_clamp_horizontal_640x160.png",
+      "size": [
+        640,
+        160
+      ],
+      "category": "vfx",
+      "description": "EMP-Klammer Effekt horizontal",
+      "nine_slice_margins_px": null,
+      "godot_usage": "Sprite2D overlay between two capturing pieces"
+    },
+    {
+      "file": "png/vfx_emp_clamp_vertical_160x640.png",
+      "size": [
+        160,
+        640
+      ],
+      "category": "vfx",
+      "description": "EMP-Klammer Effekt vertikal",
+      "nine_slice_margins_px": null,
+      "godot_usage": "Sprite2D overlay between two capturing pieces"
+    },
+    {
+      "file": "png/vfx_move_path_line_640x96.png",
+      "size": [
+        640,
+        96
+      ],
+      "category": "vfx",
+      "description": "Leuchtende Move-Path-Linie",
+      "nine_slice_margins_px": null,
+      "godot_usage": "Stretch/rotate Sprite2D for move preview"
+    },
+    {
+      "file": "png/vfx_hypergate_swirl_320.png",
+      "size": [
+        320,
+        320
+      ],
+      "category": "vfx",
+      "description": "Hypergate-/Sprungtor-Swirl",
+      "nine_slice_margins_px": null,
+      "godot_usage": "Looping/rotating Sprite2D on corner gates"
+    },
+    {
+      "file": "png/tutorial_arrow_right_320x220.png",
+      "size": [
+        320,
+        220
+      ],
+      "category": "tutorial",
+      "description": "Rechter Tutorial-Pfeil",
+      "nine_slice_margins_px": null,
+      "godot_usage": "Overlay arrow"
+    },
+    {
+      "file": "png/tutorial_tap_hand_256.png",
+      "size": [
+        256,
+        256
+      ],
+      "category": "tutorial",
+      "description": "Fiktiver Tap-/Touch-Indikator",
+      "nine_slice_margins_px": null,
+      "godot_usage": "Tutorial overlay for tap gestures"
+    },
+    {
+      "file": "png/campaign_node_available_220.png",
+      "size": [
+        220,
+        220
+      ],
+      "category": "campaign",
+      "description": "Kampagnenknoten verfügbar",
+      "nine_slice_margins_px": null,
+      "godot_usage": "Campaign map node Sprite2D/TextureButton"
+    },
+    {
+      "file": "png/campaign_node_completed_220.png",
+      "size": [
+        220,
+        220
+      ],
+      "category": "campaign",
+      "description": "Kampagnenknoten abgeschlossen",
+      "nine_slice_margins_px": null,
+      "godot_usage": "Campaign map node Sprite2D/TextureButton"
+    },
+    {
+      "file": "png/campaign_node_locked_220.png",
+      "size": [
+        220,
+        220
+      ],
+      "category": "campaign",
+      "description": "Kampagnenknoten gesperrt",
+      "nine_slice_margins_px": null,
+      "godot_usage": "Campaign map node Sprite2D/TextureButton"
+    },
+    {
+      "file": "png/campaign_route_line_640x96.png",
+      "size": [
+        640,
+        96
+      ],
+      "category": "campaign",
+      "description": "Leuchtende Route zwischen Kampagnenknoten",
+      "nine_slice_margins_px": null,
+      "godot_usage": "TextureRect/Sprite2D stretch/rotate on campaign map"
+    },
+    {
+      "file": "png/role_card_escape_9slice_640x860.png",
+      "size": [
+        640,
+        860
+      ],
+      "category": "cards",
+      "description": "Große Rollenkarte Escape",
+      "nine_slice_margins_px": {
+        "left": 72,
+        "top": 72,
+        "right": 72,
+        "bottom": 72
+      },
+      "godot_usage": "Role select card background; add icon/text in Godot"
+    },
+    {
+      "file": "png/role_card_blockade_9slice_640x860.png",
+      "size": [
+        640,
+        860
+      ],
+      "category": "cards",
+      "description": "Große Rollenkarte Blockade",
+      "nine_slice_margins_px": {
+        "left": 72,
+        "top": 72,
+        "right": 72,
+        "bottom": 72
+      },
+      "godot_usage": "Role select card background; add icon/text in Godot"
+    },
+    {
+      "file": "png/divider_hologram_line_1024x48.png",
+      "size": [
+        1024,
+        48
+      ],
+      "category": "decor",
+      "description": "Cyan Separator-/Divider-Line",
+      "nine_slice_margins_px": null,
+      "godot_usage": "TextureRect horizontal divider"
+    },
+    {
+      "file": "png/contact_sheet_all.png",
+      "size": [
+        1700,
+        4880
+      ],
+      "category": "preview",
+      "description": "Kontakt-/Übersichtsblatt",
+      "nine_slice_margins_px": null,
+      "godot_usage": "Reference only, not intended as runtime UI asset"
+    },
+    {
+      "file": "png/contact_sheet_badges.png",
+      "size": [
+        1360,
+        380
+      ],
+      "category": "preview",
+      "description": "Kontakt-/Übersichtsblatt",
+      "nine_slice_margins_px": null,
+      "godot_usage": "Reference only, not intended as runtime UI asset"
+    },
+    {
+      "file": "png/contact_sheet_bars.png",
+      "size": [
+        1360,
+        380
+      ],
+      "category": "preview",
+      "description": "Kontakt-/Übersichtsblatt",
+      "nine_slice_margins_px": null,
+      "godot_usage": "Reference only, not intended as runtime UI asset"
+    },
+    {
+      "file": "png/contact_sheet_board_cells.png",
+      "size": [
+        1360,
+        680
+      ],
+      "category": "preview",
+      "description": "Kontakt-/Übersichtsblatt",
+      "nine_slice_margins_px": null,
+      "godot_usage": "Reference only, not intended as runtime UI asset"
+    },
+    {
+      "file": "png/contact_sheet_buttons.png",
+      "size": [
+        1360,
+        1280
+      ],
+      "category": "preview",
+      "description": "Kontakt-/Übersichtsblatt",
+      "nine_slice_margins_px": null,
+      "godot_usage": "Reference only, not intended as runtime UI asset"
+    },
+    {
+      "file": "png/contact_sheet_campaign.png",
+      "size": [
+        1360,
+        380
+      ],
+      "category": "preview",
+      "description": "Kontakt-/Übersichtsblatt",
+      "nine_slice_margins_px": null,
+      "godot_usage": "Reference only, not intended as runtime UI asset"
+    },
+    {
+      "file": "png/contact_sheet_cards.png",
+      "size": [
+        1360,
+        380
+      ],
+      "category": "preview",
+      "description": "Kontakt-/Übersichtsblatt",
+      "nine_slice_margins_px": null,
+      "godot_usage": "Reference only, not intended as runtime UI asset"
+    },
+    {
+      "file": "png/contact_sheet_decor.png",
+      "size": [
+        1360,
+        380
+      ],
+      "category": "preview",
+      "description": "Kontakt-/Übersichtsblatt",
+      "nine_slice_margins_px": null,
+      "godot_usage": "Reference only, not intended as runtime UI asset"
+    },
+    {
+      "file": "png/contact_sheet_icons.png",
+      "size": [
+        1360,
+        1280
+      ],
+      "category": "preview",
+      "description": "Kontakt-/Übersichtsblatt",
+      "nine_slice_margins_px": null,
+      "godot_usage": "Reference only, not intended as runtime UI asset"
+    },
+    {
+      "file": "png/contact_sheet_panels.png",
+      "size": [
+        1360,
+        980
+      ],
+      "category": "preview",
+      "description": "Kontakt-/Übersichtsblatt",
+      "nine_slice_margins_px": null,
+      "godot_usage": "Reference only, not intended as runtime UI asset"
+    },
+    {
+      "file": "png/contact_sheet_pieces.png",
+      "size": [
+        1360,
+        680
+      ],
+      "category": "preview",
+      "description": "Kontakt-/Übersichtsblatt",
+      "nine_slice_margins_px": null,
+      "godot_usage": "Reference only, not intended as runtime UI asset"
+    },
+    {
+      "file": "png/contact_sheet_tutorial.png",
+      "size": [
+        1360,
+        380
+      ],
+      "category": "preview",
+      "description": "Kontakt-/Übersichtsblatt",
+      "nine_slice_margins_px": null,
+      "godot_usage": "Reference only, not intended as runtime UI asset"
+    },
+    {
+      "file": "png/contact_sheet_vfx.png",
+      "size": [
+        1360,
+        680
+      ],
+      "category": "preview",
+      "description": "Kontakt-/Übersichtsblatt",
+      "nine_slice_margins_px": null,
+      "godot_usage": "Reference only, not intended as runtime UI asset"
+    }
+  ]
+}

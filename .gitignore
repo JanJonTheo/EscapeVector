@@ -3,5 +3,8 @@
 export.cfg
 export_presets.cfg
 builds/
+MovieWriter/
 Escape_Vector_Godot_UI_Asset_Pack/
 Escape_Vector_Godot_UI_Asset_Pack.zip
+server/.venv/
+server/__pycache__/

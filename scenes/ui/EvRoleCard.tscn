@@ -1,0 +1,38 @@
+[gd_scene load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/ui/components/EvRoleCard.gd" id="1_role_card_script"]
+
+[node name="EvRoleCard" type="PanelContainer"]
+custom_minimum_size = Vector2(280, 360)
+layout_mode = 2
+script = ExtResource("1_role_card_script")
+
+[node name="CardMargin" type="MarginContainer" parent="."]
+layout_mode = 2
+theme_override_constants/margin_left = 26
+theme_override_constants/margin_top = 28
+theme_override_constants/margin_right = 26
+theme_override_constants/margin_bottom = 28
+
+[node name="CardLayout" type="VBoxContainer" parent="CardMargin"]
+layout_mode = 2
+theme_override_constants/separation = 12
+
+[node name="Icon" type="TextureRect" parent="CardMargin/CardLayout"]
+custom_minimum_size = Vector2(112, 112)
+layout_mode = 2
+size_flags_horizontal = 4
+expand_mode = 1
+stretch_mode = 5
+
+[node name="TitleLabel" type="Label" parent="CardMargin/CardLayout"]
+layout_mode = 2
+text = "Escape"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="SubtitleLabel" type="Label" parent="CardMargin/CardLayout"]
+layout_mode = 2
+text = "Escort the AI Core to a gate."
+horizontal_alignment = 1
+autowrap_mode = 3

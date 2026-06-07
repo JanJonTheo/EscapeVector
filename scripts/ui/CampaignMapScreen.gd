@@ -6,6 +6,9 @@ signal back_requested
 
 const LevelFactory = preload("res://scripts/domain/LevelFactory.gd")
 const SaveStore = preload("res://scripts/autoload/SaveStore.gd")
+const AudioManager = preload("res://scripts/game/AudioManager.gd")
+const EvButtonScript = preload("res://scripts/ui/components/EvButton.gd")
+const UiAssets = preload("res://scripts/ui/EscapeVectorUiAssets.gd")
 
 @onready var sector_grid: GridContainer = $RootMargin/Layout/ContentRow/MapPanel/MapMargin/SectorGrid
 @onready var title_label: Label = $RootMargin/Layout/ContentRow/DetailsPanel/DetailsMargin/DetailsLayout/TitleLabel
@@ -19,12 +22,19 @@ var save_store = SaveStore.new()
 var levels: Array = []
 
 func _ready() -> void:
-	back_button.pressed.connect(func() -> void: back_requested.emit())
+	call_deferred("_start_campaign_audio")
+	back_button.pressed.connect(func() -> void:
+		AudioManager.play_back()
+		back_requested.emit()
+	)
 	levels = LevelFactory.load_campaign_levels()
 	save_store.ensure_initialized(levels)
 	_build_sector_nodes()
 	if not levels.is_empty():
 		_show_level_details(levels[0])
+
+func _start_campaign_audio() -> void:
+	AudioManager.play_campaign_music()
 
 func refresh() -> void:
 	levels = LevelFactory.load_campaign_levels()
@@ -37,6 +47,7 @@ func _build_sector_nodes() -> void:
 
 	for level in levels:
 		var button := Button.new()
+		button.set_script(EvButtonScript)
 		button.custom_minimum_size = Vector2(150, 92)
 		button.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 		button.size_flags_vertical = Control.SIZE_EXPAND_FILL
@@ -45,6 +56,9 @@ func _build_sector_nodes() -> void:
 		var completed := save_store.is_level_completed(level)
 		button.disabled = not unlocked
 		button.text = _sector_label(level, unlocked, completed)
+		button.set("variant", _sector_button_variant(unlocked, completed))
+		button.icon = UiAssets.texture(_sector_icon_id(unlocked, completed))
+		button.expand_icon = true
 		button.focus_entered.connect(Callable(self, "_show_level_details").bind(level))
 		button.mouse_entered.connect(Callable(self, "_show_level_details").bind(level))
 		button.pressed.connect(Callable(self, "_on_level_pressed").bind(level))
@@ -52,6 +66,7 @@ func _build_sector_nodes() -> void:
 
 func _on_level_pressed(level: Dictionary) -> void:
 	if not save_store.is_level_unlocked(level, levels):
+		AudioManager.play_invalid()
 		_show_level_details(level)
 		return
 	level_selected.emit(level)
@@ -73,6 +88,20 @@ func _sector_label(level: Dictionary, unlocked: bool, completed: bool) -> String
 		return "%s\nOPEN" % prefix
 	return "%s\nLOCKED" % prefix
 
+func _sector_button_variant(unlocked: bool, completed: bool) -> int:
+	if completed:
+		return 0
+	if unlocked:
+		return 1
+	return 2
+
+func _sector_icon_id(unlocked: bool, completed: bool) -> String:
+	if completed:
+		return "campaign_node_completed"
+	if unlocked:
+		return "campaign_node_available"
+	return "campaign_node_locked"
+
 func _status_text(unlocked: bool, completed: bool) -> String:
 	if completed:
 		return "Status: Cleared"
@@ -90,4 +119,3 @@ func _difficulty_text(difficulty: int) -> String:
 	for index in range(max(1, difficulty)):
 		ticks += "I"
 	return ticks
-

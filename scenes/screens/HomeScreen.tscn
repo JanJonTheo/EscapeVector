@@ -1,8 +1,9 @@
-[gd_scene load_steps=4 format=3]
+[gd_scene load_steps=5 format=3]
 
 [ext_resource type="Script" path="res://scripts/ui/HomeScreen.gd" id="1_home_script"]
-[ext_resource type="Theme" path="res://assets/ui/escape_vector_theme.tres" id="2_theme"]
+[ext_resource type="Theme" path="res://themes/escape_vector_theme.tres" id="2_theme"]
 [ext_resource type="Script" path="res://scripts/ui/SciFiBackdrop.gd" id="3_backdrop"]
+[ext_resource type="Script" path="res://scripts/ui/components/EvButton.gd" id="4_ev_button"]
 
 [node name="HomeScreen" type="Control"]
 layout_mode = 3
@@ -77,26 +78,68 @@ horizontal_alignment = 1
 theme_override_font_sizes/font_size = 22
 theme_override_colors/font_color = Color(1, 0.74, 0.32, 1)
 
+[node name="CreditLabel" type="Label" parent="RootMargin/Layout/Hero"]
+layout_mode = 2
+text = "Developed by JanJonTheo"
+horizontal_alignment = 1
+theme_override_font_sizes/font_size = 18
+theme_override_colors/font_color = Color(0.62, 0.82, 0.86, 1)
+
+[node name="LicenseLabel" type="Label" parent="RootMargin/Layout/Hero"]
+layout_mode = 2
+text = "All Rights reserved - Propiertary Licencse"
+horizontal_alignment = 1
+theme_override_font_sizes/font_size = 13
+theme_override_colors/font_color = Color(0.42, 0.62, 0.68, 1)
+
 [node name="BottomSpacer" type="Control" parent="RootMargin/Layout"]
 layout_mode = 2
 size_flags_vertical = 3
 
-[node name="MenuRow" type="HBoxContainer" parent="RootMargin/Layout"]
+[node name="MenuRow" type="GridContainer" parent="RootMargin/Layout"]
 layout_mode = 2
-alignment = 1
-theme_override_constants/separation = 16
+size_flags_horizontal = 4
+theme_override_constants/h_separation = 16
+theme_override_constants/v_separation = 14
+columns = 2
 
 [node name="StartButton" type="Button" parent="RootMargin/Layout/MenuRow"]
 custom_minimum_size = Vector2(280, 64)
 layout_mode = 2
 text = "Start"
+script = ExtResource("4_ev_button")
+
+[node name="MultiplayerButton" type="Button" parent="RootMargin/Layout/MenuRow"]
+custom_minimum_size = Vector2(280, 64)
+layout_mode = 2
+text = "Multiplayer"
+script = ExtResource("4_ev_button")
+variant = 1
 
 [node name="CampaignButton" type="Button" parent="RootMargin/Layout/MenuRow"]
 custom_minimum_size = Vector2(280, 64)
 layout_mode = 2
 text = "Campaign"
+script = ExtResource("4_ev_button")
+variant = 1
 
 [node name="TutorialButton" type="Button" parent="RootMargin/Layout/MenuRow"]
 custom_minimum_size = Vector2(280, 64)
 layout_mode = 2
 text = "Tutorial"
+script = ExtResource("4_ev_button")
+variant = 1
+
+[node name="OptionsButton" type="Button" parent="RootMargin/Layout/MenuRow"]
+custom_minimum_size = Vector2(280, 64)
+layout_mode = 2
+text = "Options"
+script = ExtResource("4_ev_button")
+variant = 1
+
+[node name="ExitButton" type="Button" parent="RootMargin/Layout/MenuRow"]
+custom_minimum_size = Vector2(280, 64)
+layout_mode = 2
+text = "Exit"
+script = ExtResource("4_ev_button")
+variant = 2

@@ -2,24 +2,33 @@ class_name BoardPresenter
 extends RefCounted
 
 const EVEnums = preload("res://scripts/domain/EVEnums.gd")
+const RepetitionGuard = preload("res://scripts/domain/RepetitionGuard.gd")
 
-static func build_board_model(state) -> Dictionary:
+static func build_board_model(state, visible_captured_piece_ids: Array = []) -> Dictionary:
 	var piece_views: Array = []
 	for piece in state.get_active_pieces():
-		piece_views.append({
-			"id": piece.id,
-			"position": piece.position,
-			"side": piece.side,
-			"piece_type": piece.piece_type,
-			"label": _piece_label(piece.piece_type),
-			"fill_color": _piece_fill_color(piece.side, piece.piece_type),
-			"outline_color": _piece_outline_color(piece.side, piece.piece_type),
-		})
+		_add_piece_view(piece_views, piece)
+
+	for piece_id: String in visible_captured_piece_ids:
+		var captured_piece = state.get_piece(piece_id)
+		if captured_piece != null and captured_piece.captured:
+			_add_piece_view(piece_views, captured_piece)
 
 	return {
 		"board_size": state.board_size,
 		"pieces": piece_views,
 	}
+
+static func _add_piece_view(piece_views: Array, piece) -> void:
+	piece_views.append({
+		"id": piece.id,
+		"position": piece.position,
+		"side": piece.side,
+		"piece_type": piece.piece_type,
+		"label": _piece_label(piece.piece_type),
+		"fill_color": _piece_fill_color(piece.side, piece.piece_type),
+		"outline_color": _piece_outline_color(piece.side, piece.piece_type),
+	})
 
 static func move_targets(moves: Array) -> Array:
 	var result: Array = []
@@ -44,6 +53,8 @@ static func status_text(state) -> String:
 			return "Status: Running"
 
 static func move_count_text(state) -> String:
+	if RepetitionGuard.is_close_battle_active(state):
+		return "Moves: %d - Close Battle" % state.move_history.size()
 	return "Moves: %d" % state.move_history.size()
 
 static func captured_text(state) -> String:
@@ -78,4 +89,3 @@ static func _piece_outline_color(side: int, piece_type: int) -> Color:
 	if side == EVEnums.Side.ESCAPE:
 		return Color(0.62, 0.92, 1.0, 1.0)
 	return Color(1.0, 0.64, 0.68, 1.0)
-

@@ -1,9 +1,11 @@
-[gd_scene load_steps=5 format=3]
+[gd_scene load_steps=7 format=3]
 
 [ext_resource type="Script" path="res://scripts/game/GameController.gd" id="1_game_controller"]
-[ext_resource type="Theme" path="res://assets/ui/escape_vector_theme.tres" id="2_theme"]
+[ext_resource type="Theme" path="res://themes/escape_vector_theme.tres" id="2_theme"]
 [ext_resource type="PackedScene" path="res://scenes/game/BoardView.tscn" id="3_board_view"]
 [ext_resource type="Script" path="res://scripts/ui/SciFiBackdrop.gd" id="4_backdrop"]
+[ext_resource type="Script" path="res://scripts/ui/components/EvPanel.gd" id="5_ev_panel"]
+[ext_resource type="Script" path="res://scripts/ui/components/EvButton.gd" id="6_ev_button"]
 
 [node name="GameScreen" type="Control"]
 layout_mode = 3
@@ -44,6 +46,8 @@ theme_override_constants/separation = 18
 [node name="Hud" type="PanelContainer" parent="RootMargin/Layout"]
 custom_minimum_size = Vector2(0, 92)
 layout_mode = 2
+script = ExtResource("5_ev_panel")
+variant = 7
 
 [node name="HudMargin" type="MarginContainer" parent="RootMargin/Layout/Hud"]
 layout_mode = 2
@@ -95,6 +99,8 @@ grow_vertical = 2
 [node name="Footer" type="PanelContainer" parent="RootMargin/Layout"]
 custom_minimum_size = Vector2(0, 104)
 layout_mode = 2
+script = ExtResource("5_ev_panel")
+variant = 8
 
 [node name="FooterMargin" type="MarginContainer" parent="RootMargin/Layout/Footer"]
 layout_mode = 2
@@ -123,9 +129,87 @@ text_overrun_behavior = 3
 custom_minimum_size = Vector2(132, 56)
 layout_mode = 2
 text = "Reset"
+script = ExtResource("6_ev_button")
+variant = 1
 
 [node name="HomeButton" type="Button" parent="RootMargin/Layout/Footer/FooterMargin/FooterRow"]
 custom_minimum_size = Vector2(132, 56)
 layout_mode = 2
 text = "Home"
+script = ExtResource("6_ev_button")
+variant = 1
 
+[node name="EndPreviewLayer" type="Control" parent="."]
+visible = false
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 0
+
+[node name="CenterContainer" type="CenterContainer" parent="EndPreviewLayer"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="EndPreviewPanel" type="PanelContainer" parent="EndPreviewLayer/CenterContainer"]
+custom_minimum_size = Vector2(520, 260)
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+script = ExtResource("5_ev_panel")
+variant = 2
+
+[node name="PreviewMargin" type="MarginContainer" parent="EndPreviewLayer/CenterContainer/EndPreviewPanel"]
+layout_mode = 2
+theme_override_constants/margin_left = 28
+theme_override_constants/margin_top = 24
+theme_override_constants/margin_right = 28
+theme_override_constants/margin_bottom = 24
+
+[node name="PreviewLayout" type="VBoxContainer" parent="EndPreviewLayer/CenterContainer/EndPreviewPanel/PreviewMargin"]
+layout_mode = 2
+theme_override_constants/separation = 14
+
+[node name="TitleLabel" type="Label" parent="EndPreviewLayer/CenterContainer/EndPreviewPanel/PreviewMargin/PreviewLayout"]
+layout_mode = 2
+text = "Victory"
+horizontal_alignment = 1
+theme_override_font_sizes/font_size = 42
+
+[node name="StatusLabel" type="Label" parent="EndPreviewLayer/CenterContainer/EndPreviewPanel/PreviewMargin/PreviewLayout"]
+layout_mode = 2
+text = "Core reached a jump gate"
+horizontal_alignment = 1
+autowrap_mode = 3
+theme_override_colors/font_color = Color(1, 0.74, 0.32, 1)
+
+[node name="HintLabel" type="Label" parent="EndPreviewLayer/CenterContainer/EndPreviewPanel/PreviewMargin/PreviewLayout"]
+layout_mode = 2
+text = "Review the final board before opening the mission statistics."
+horizontal_alignment = 1
+autowrap_mode = 3
+theme_override_colors/font_color = Color(0.62, 0.82, 0.86, 1)
+
+[node name="ButtonRow" type="HBoxContainer" parent="EndPreviewLayer/CenterContainer/EndPreviewPanel/PreviewMargin/PreviewLayout"]
+layout_mode = 2
+alignment = 1
+theme_override_constants/separation = 14
+
+[node name="NextButton" type="Button" parent="EndPreviewLayer/CenterContainer/EndPreviewPanel/PreviewMargin/PreviewLayout/ButtonRow"]
+custom_minimum_size = Vector2(180, 56)
+layout_mode = 2
+text = "Next"
+script = ExtResource("6_ev_button")
+
+[node name="StatisticsButton" type="Button" parent="EndPreviewLayer/CenterContainer/EndPreviewPanel/PreviewMargin/PreviewLayout/ButtonRow"]
+custom_minimum_size = Vector2(180, 56)
+layout_mode = 2
+text = "Statistics"
+script = ExtResource("6_ev_button")
+variant = 1

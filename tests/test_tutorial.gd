@@ -15,6 +15,11 @@ func run(t) -> void:
 		return
 
 	t.assert_eq(str(steps[0].get("mode", "")), "select_piece", "tutorial starts with goal selection")
+	t.assert_eq(str(steps[0].get("title", "")), "Goal", "tutorial goal title is English")
+	t.assert_eq(str(steps[1].get("title", "")), "Movement", "tutorial movement title is English")
+	t.assert_eq(str(steps[2].get("title", "")), "Capture", "tutorial capture title is English")
+	t.assert_eq(str(steps[3].get("title", "")), "Escape", "tutorial escape title is English")
+	t.assert_eq(str(steps[4].get("title", "")), "Role Choice", "tutorial role title is English")
 	t.assert_eq(str(steps[1].get("mode", "")), "move", "tutorial movement step is a move")
 	t.assert_eq(str(steps[2].get("mode", "")), "move", "tutorial capture step is a move")
 	t.assert_eq(str(steps[3].get("mode", "")), "move", "tutorial escape step is a move")

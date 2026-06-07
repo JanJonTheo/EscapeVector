@@ -1,0 +1,7 @@
+[gd_scene load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/ui/components/EvPanel.gd" id="1_panel_script"]
+
+[node name="EvPanel" type="PanelContainer"]
+layout_mode = 2
+script = ExtResource("1_panel_script")

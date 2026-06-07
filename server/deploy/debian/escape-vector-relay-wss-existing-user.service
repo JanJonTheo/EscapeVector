@@ -1,0 +1,28 @@
+[Unit]
+Description=Escape Vector Online PvP Relay WSS (existing user)
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=valk
+Group=valk
+WorkingDirectory=/home/valk/escape-vector-relay/server
+Environment=PYTHONUNBUFFERED=1
+Environment=HOST=0.0.0.0
+Environment=PORT=8787
+Environment=WORKERS=1
+Environment=THREADS=50
+Environment=TLS_CERT=/home/valk/escape-vector-web/certs/fullchain.pem
+Environment=TLS_KEY=/home/valk/escape-vector-web/certs/privkey.pem
+ExecStart=/usr/bin/env bash /home/valk/escape-vector-relay/server/start_relay_debian.sh
+Restart=on-failure
+RestartSec=3
+
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=full
+ProtectHome=false
+
+[Install]
+WantedBy=multi-user.target

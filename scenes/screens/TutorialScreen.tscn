@@ -1,10 +1,12 @@
-[gd_scene format=3 uid="uid://dk82jw2cb56kk"]
+[gd_scene load_steps=8 format=3 uid="uid://dk82jw2cb56kk"]
 
 [ext_resource type="Script" uid="uid://ke08wpo6m8yf" path="res://scripts/ui/TutorialScreen.gd" id="1_tutorial_screen"]
-[ext_resource type="Theme" uid="uid://dclu22p2rl0p1" path="res://assets/ui/escape_vector_theme.tres" id="2_theme"]
+[ext_resource type="Theme" path="res://themes/escape_vector_theme.tres" id="2_theme"]
 [ext_resource type="Script" uid="uid://drvmug4vs6qg5" path="res://scripts/ui/SciFiBackdrop.gd" id="3_backdrop"]
 [ext_resource type="PackedScene" path="res://scenes/game/BoardView.tscn" id="4_board_view"]
 [ext_resource type="Script" uid="uid://cr6fwg2jh1en" path="res://scripts/ui/TutorialOverlay.gd" id="5_tutorial_overlay"]
+[ext_resource type="Script" path="res://scripts/ui/components/EvPanel.gd" id="6_ev_panel"]
+[ext_resource type="Script" path="res://scripts/ui/components/EvButton.gd" id="7_ev_button"]
 
 [node name="TutorialScreen" type="Control" unique_id=1388463938]
 layout_mode = 3
@@ -45,6 +47,8 @@ theme_override_constants/separation = 18
 [node name="Header" type="PanelContainer" parent="RootMargin/Layout" unique_id=1185183595]
 custom_minimum_size = Vector2(0, 76)
 layout_mode = 2
+script = ExtResource("6_ev_panel")
+variant = 7
 
 [node name="HeaderMargin" type="MarginContainer" parent="RootMargin/Layout/Header" unique_id=1225170286]
 layout_mode = 2
@@ -119,12 +123,15 @@ custom_minimum_size = Vector2(180, 56)
 layout_mode = 2
 size_flags_horizontal = 3
 text = "Escape"
+script = ExtResource("7_ev_button")
 
 [node name="BlockadeButton" type="Button" parent="RootMargin/Layout/TutorialOverlay/OverlayMargin/OverlayLayout/RoleRow" unique_id=1109044662]
 custom_minimum_size = Vector2(180, 56)
 layout_mode = 2
 size_flags_horizontal = 3
 text = "Blockade"
+script = ExtResource("7_ev_button")
+variant = 2
 
 [node name="ActionRow" type="HBoxContainer" parent="RootMargin/Layout/TutorialOverlay/OverlayMargin/OverlayLayout" unique_id=1048487526]
 layout_mode = 2
@@ -134,3 +141,5 @@ alignment = 2
 custom_minimum_size = Vector2(150, 54)
 layout_mode = 2
 text = "Skip"
+script = ExtResource("7_ev_button")
+variant = 1

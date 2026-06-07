@@ -2,9 +2,9 @@
   "steps": [
 	{
 	  "id": "goal",
-	  "title": "Ziel",
-	  "body": "Der KI-Kern ist das zentrale Signal im Zentrum. Eskortiere ihn zu einem der Eck-Sprungtore, bevor die Blockade ihn einkesselt.",
-	  "instruction": "Tippe den KI-Kern an.",
+	  "title": "Goal",
+	  "body": "The AI Core is the central signal on the board. Escort it to one of the corner jump gates before the Blockade surrounds it.",
+	  "instruction": "Tap the AI Core.",
 	  "mode": "select_piece",
 	  "allowed": {
 		"piece_id": "core"
@@ -27,9 +27,9 @@
 	},
 	{
 	  "id": "movement",
-	  "title": "Bewegung",
-	  "body": "Figuren ziehen orthogonal durch freie Linien. Sie stoppen vor anderen Einheiten und koennen nicht springen.",
-	  "instruction": "Ziehe die Eskorte auf das markierte Feld.",
+	  "title": "Movement",
+	  "body": "Pieces move orthogonally along open lanes. They stop before other units and cannot jump over them.",
+	  "instruction": "Move the Escort to the highlighted cell.",
 	  "mode": "move",
 	  "allowed": {
 		"piece_id": "escort",
@@ -52,9 +52,9 @@
 	},
 	{
 	  "id": "capture",
-	  "title": "Fang",
-	  "body": "Eine Nicht-Core-Einheit (Eskorte oder Drohne) wird entfernt, wenn deine gezogene Einheit und eine zweite eigene Einheit sie von zwei Seiten einklemmen.",
-	  "instruction": "Ziehe die Eskorte, um die Klammer zu schliessen.",
+	  "title": "Capture",
+	  "body": "A non-Core unit, Escort or Drone, is removed when your moved unit and a second friendly unit clamp it from opposite sides.",
+	  "instruction": "Move the Escort to close the clamp.",
 	  "mode": "move",
 	  "allowed": {
 		"piece_id": "mover",
@@ -77,9 +77,9 @@
 	},
 	{
 	  "id": "escape",
-	  "title": "Flucht",
-	  "body": "Nur der KI-Kern darf ein Eck-Sprungtor betreten. Erreicht er eines, gewinnt die Fluchtseite sofort.",
-	  "instruction": "Ziehe den KI-Kern in das Ecktor.",
+	  "title": "Escape",
+	  "body": "Only the AI Core may enter a corner jump gate. When it reaches one, the Escape side wins immediately.",
+	  "instruction": "Move the AI Core into the corner gate.",
 	  "mode": "move",
 	  "allowed": {
 		"piece_id": "core",
@@ -101,9 +101,9 @@
 	},
 	{
 	  "id": "role",
-	  "title": "Rollenwahl",
-	  "body": "Escape spielt auf freie Linien und eine schnelle Core-Route. Blockade spielt auf Verdichtung, Klammern und Immobilisierung.",
-	  "instruction": "Waehle eine Seite fuer die lokale Partie.",
+	  "title": "Role Choice",
+	  "body": "Escape plays for open lanes and a fast Core route. Blockade plays for compression, clamps, and immobilization.",
+	  "instruction": "Choose a side for the local match.",
 	  "mode": "role_choice",
 	  "allowed": {
 		"roles": ["escape", "blockade"]
